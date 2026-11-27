@@ -1,0 +1,106 @@
+/* SlideCraft 404 Page */
+.error-404-section {
+  min-height: calc(100vh - 240px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 56px 20px 80px;
+}
+
+.error-404-card {
+  width: 100%;
+  max-width: 620px;
+  background: #FFFFFF;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 24px;
+  padding: 44px 36px;
+  text-align: center;
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.07);
+  box-sizing: border-box;
+}
+
+.error-404-illustration {
+  width: 150px;
+  height: 120px;
+  margin: 0 auto 18px;
+  display: block;
+}
+
+.error-404-code {
+  display: inline-block;
+  font-size: 4rem;
+  font-weight: 900;
+  line-height: 1;
+  color: #D24726;
+  letter-spacing: 2px;
+  margin-bottom: 12px;
+}
+
+.error-404-title {
+  font-size: 1.55rem;
+  font-weight: 800;
+  color: #0F172A;
+  margin: 0 0 12px;
+}
+
+.error-404-desc {
+  font-size: 0.98rem;
+  line-height: 1.8;
+  color: #64748B;
+  margin: 0 0 28px;
+}
+
+.error-404-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.error-404-btn-primary {
+  text-decoration: none;
+  background: #D24726;
+  color: #FFFFFF !important;
+  font-weight: 700;
+  font-size: 0.96rem;
+  padding: 12px 26px;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(210, 71, 38, 0.24);
+  transition: background 0.2s ease, transform 0.15s ease;
+}
+
+.error-404-btn-primary:hover {
+  background: #B83A1D;
+  transform: translateY(-1px);
+}
+
+.error-404-btn-secondary {
+  text-decoration: none;
+  background: #F8FAFC;
+  color: #0F172A !important;
+  border: 1.5px solid #E2E8F0;
+  font-weight: 700;
+  font-size: 0.95rem;
+  padding: 11px 22px;
+  border-radius: 12px;
+  transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+}
+
+.error-404-btn-secondary:hover {
+  border-color: #D24726;
+  color: #D24726 !important;
+  background: #FFF7F5;
+}
+
+@media (max-width: 520px) {
+  .error-404-card {
+    padding: 32px 20px;
+  }
+  .error-404-code {
+    font-size: 3.1rem;
+  }
+  .error-404-title {
+    font-size: 1.3rem;
+  }
+}

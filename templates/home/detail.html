@@ -1,0 +1,123 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ post.title }} | اسلایدکرفت{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/bootstrap.rtl.min.css' %}">
+{% endblock %}
+
+{% block content %}
+<main id="main-content" role="main" class="container my-5" style="max-width: 860px;">
+  <article class="card rounded-4 shadow-sm p-4 mb-4">
+    <div class="d-flex flex-wrap gap-2 text-muted small mb-3">
+      <span class="badge bg-secondary">{{ post.get_category_display }}</span>
+      <span>{{ post.created_at|date:"Y/m/d" }}</span>
+      <span>•</span>
+      <span>{{ post.view_count }} بازدید</span>
+    </div>
+    <h1 class="h3 fw-bold mb-3">{{ post.title }}</h1>
+    {% if post.poster %}
+      <img src="{{ post.poster.url }}" alt="{{ post.title }}" class="img-fluid rounded-3 mb-4">
+    {% endif %}
+    {% if post.description %}
+      <p class="lead fs-6 text-secondary mb-3">{{ post.description }}</p>
+    {% endif %}
+    <div class="card-text lh-lg" style="white-space: pre-line;">{{ post.body }}</div>
+  </article>
+
+  <section class="card rounded-4 shadow-sm p-4">
+    <h2 class="h5 fw-bold mb-4">دیدگاه‌ها ({{ comments.count }})</h2>
+
+    {% if request.user.is_authenticated %}
+      <p class="small text-muted mb-3">
+        ارسال دیدگاه با حساب کاربری: <strong class="text-dark">{{ request.user.username }}</strong>
+      </p>
+      <form method="post" action="{% url 'comments:add' 'post-detail' %}" class="mb-4">
+        {% csrf_token %}
+        <input type="hidden" name="next" value="{{ request.get_full_path }}">
+        <input type="hidden" name="target_id" value="{{ target_id }}">
+        <div class="d-none">{{ form.website_hp }}</div>
+        <div class="mb-3">
+          <textarea name="body" class="form-control" rows="3" maxlength="500" placeholder="دیدگاه خود را بنویسید..." required></textarea>
+        </div>
+        <button type="submit" class="btn btn-danger fw-bold px-4">ثبت دیدگاه</button>
+      </form>
+    {% else %}
+      <div class="alert alert-light border rounded-3 text-center py-3 mb-4">
+        <p class="mb-3 fw-semibold">برای ثبت دیدگاه وارد شوید یا اگر حساب کاربری ندارید ثبت‌نام کنید.</p>
+        <div class="d-flex justify-content-center gap-2">
+          <a href="{% url 'accounts:user_login' %}?next={{ request.get_full_path }}" class="btn btn-danger px-4 fw-bold">ورود</a>
+          <a href="{% url 'accounts:user_register' %}" class="btn btn-outline-danger px-4 fw-bold">ثبت‌نام</a>
+        </div>
+      </div>
+    {% endif %}
+
+    <div class="d-flex flex-column gap-3">
+      {% for comment in comments %}
+        <div class="border rounded-3 p-3 bg-light">
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            <div class="d-flex align-items-center gap-2">
+              <strong>{{ comment.name }}</strong>
+              {% if comment.is_admin %}
+                <span class="badge bg-danger">مدیر سایت</span>
+              {% endif %}
+            </div>
+            <small class="text-muted">{{ comment.created_at|date:"Y/m/d" }}</small>
+          </div>
+          <p class="mb-2">{{ comment.body }}</p>
+          <div class="d-flex gap-2">
+            {% if request.user.is_authenticated %}
+              <button type="button" class="btn btn-sm btn-outline-secondary" data-bs-toggle="collapse" data-bs-target="#reply-form-{{ comment.id }}">
+                پاسخ
+              </button>
+            {% endif %}
+            {% if request.user.is_authenticated and request.user.is_staff %}
+              <a href="{% url 'comments:remove' comment.id %}" class="btn btn-sm btn-outline-danger">حذف</a>
+            {% endif %}
+          </div>
+
+          {% if request.user.is_authenticated %}
+            <div class="collapse mt-3" id="reply-form-{{ comment.id }}">
+              <form method="post" action="{% url 'comments:reply' comment.id %}">
+                {% csrf_token %}
+                <input type="hidden" name="next" value="{{ request.get_full_path }}">
+                <textarea name="body" class="form-control form-control-sm mb-2 border-danger" rows="2" maxlength="500" placeholder="پاسخ خود را بنویسید..." required></textarea>
+                <button type="submit" class="btn btn-sm btn-danger">ثبت پاسخ</button>
+              </form>
+            </div>
+          {% endif %}
+
+          {% if comment.replies.all %}
+            <div class="mt-3 ms-4 d-flex flex-column gap-2">
+              {% for reply in comment.replies.all %}
+                <div class="border rounded-3 p-3 bg-white">
+                  <div class="d-flex justify-content-between align-items-center mb-1">
+                    <div class="d-flex align-items-center gap-2">
+                      <strong>{{ reply.name }}</strong>
+                      {% if reply.is_admin %}
+                        <span class="badge bg-danger">مدیر سایت</span>
+                      {% endif %}
+                    </div>
+                    <small class="text-muted">{{ reply.created_at|date:"Y/m/d" }}</small>
+                  </div>
+                  <p class="mb-1">{{ reply.body }}</p>
+                  {% if request.user.is_authenticated and request.user.is_staff %}
+                    <a href="{% url 'comments:remove' reply.id %}" class="btn btn-sm btn-link text-danger p-0">حذف</a>
+                  {% endif %}
+                </div>
+              {% endfor %}
+            </div>
+          {% endif %}
+        </div>
+      {% empty %}
+        <p class="text-muted mb-0">هنوز دیدگاهی ثبت نشده است. اولین نفری باشید که دیدگاه خود را می‌نویسد!</p>
+      {% endfor %}
+    </div>
+  </section>
+</main>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/bootstrap.bundle.min.js' %}" defer></script>
+{% endblock %}

@@ -1,0 +1,546 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}تماس با ما و ثبت سفارش طراحی پاورپوینت | اسلایدکرفت{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/contact.css' %}">
+{% endblock %}
+
+{% block content %}
+<main id="main-content" role="main" class="contact-main-wrapper">
+
+    <!-- Breadcrumb Navigation -->
+    <nav class="template-breadcrumb" aria-label="مسیر راهنما" style="max-width: 1200px; margin: 20px auto 0; padding: 0 20px;">
+      <a href="/">صفحه اصلی</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <span class="current" aria-current="page">تماس با ما و ثبت سفارش</span>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="about-hero-section" id="contact-hero" aria-labelledby="contact-hero-title" style="padding: 40px 20px 40px;">
+      <div class="about-hero-container">
+        <div class="about-badge">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+          </svg>
+          ثبت سفارش و مشاوره رایگان (SlideCraft)
+        </div>
+        <h1 class="about-hero-title" id="contact-hero-title">
+          محاسبه قیمت آنلاین و <span>ثبت سفارش اختصاصی پاورپوینت</span>
+        </h1>
+        <p class="about-hero-subtitle">
+          برای استعلام دقیق هزینه، مشاوره پیش از سفارش یا ارسال فایل‌های پروژه، فرم محاسبه‌گر زیر را تکمیل کنید یا از طریق راه‌های ارتباطی مستقیم با طراحان ما در تماس باشید.
+        </p>
+
+        <div class="shop-stats-grid" style="margin-top: 30px;">
+          <div class="stat-pill">
+            <span class="stat-number">تحویل فوری</span>
+            <span class="stat-label">امکان تحویل ۲۴ ساعته</span>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-number">۱۰۰٪ اختصاصی</span>
+            <span class="stat-label">طراحی دستی متناسب با محتوا</span>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-number">پشتیبانی کامل</span>
+            <span class="stat-label">ویرایش تا جلب رضایت نهایی</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing Builder Section -->
+    <section class="pricing-builder" id="pricing-calculator" aria-labelledby="builder-title" dir="rtl">
+      <div class="builder-container">
+
+        <div class="builder-header-wrap">
+          <h2 class="builder-title" id="builder-title">محاسبه‌گر هوشمند قیمت سفارش پاورپوینت</h2>
+          <p class="builder-subtitle">برآورد آنلاین و تنظیم متن آماده سفارش جهت ارسال مستقیم به تلگرام و بله</p>
+
+          <!-- YELLOW BADGE (راهنما و شفاف‌سازی سفارش) -->
+          <div class="calc-yellow-badge" role="alert">
+            <div class="yellow-badge-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="12" y1="8" x2="12" y2="12"></line>
+                <line x1="12" y1="16" x2="12.01" y2="16"></line>
+              </svg>
+            </div>
+            <div class="yellow-badge-content">
+              <strong>توجه جهت ثبت سفارش سریع:</strong>
+              <p>این بخش برای سفارش‌های مشخص است تا متنی که در تلگرام یا بله ارسال می‌کنید کاملاً شفاف، دقیق و آماده باشد.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- PROGRESS BAR & STEP TABS TRACKER -->
+        <div class="calc-progress-container" aria-label="پیشرفت مراحل محاسبه">
+          <div class="calc-progress-bar-bg" role="progressbar" aria-label="پیشرفت مراحل محاسبه و سفارش" aria-valuemin="1" aria-valuemax="4" aria-valuenow="1">
+            <div class="calc-progress-bar-fill" id="calcProgressBar"></div>
+          </div>
+
+          <div class="calc-steps-nav" role="tablist" aria-label="مراحل گام‌به‌گام محاسبه قیمت">
+            <button type="button" class="calc-step-tab active" data-step="1" role="tab" aria-selected="true">
+              <span class="tab-circle">۱</span>
+              <div class="tab-label">
+                <span class="tab-title">پلن طراحی</span>
+                <span class="tab-sub">انتخاب نوع ارائه</span>
+              </div>
+            </button>
+
+            <button type="button" class="calc-step-tab" data-step="2" role="tab" aria-selected="false">
+              <span class="tab-circle">۲</span>
+              <div class="tab-label">
+                <span class="tab-title">تعداد اسلایدها</span>
+                <span class="tab-sub">تعیین حجم کار</span>
+              </div>
+            </button>
+
+            <button type="button" class="calc-step-tab" data-step="3" role="tab" aria-selected="false">
+              <span class="tab-circle">۳</span>
+              <div class="tab-label">
+                <span class="tab-title">مشخصات و تم</span>
+                <span class="tab-sub">موضوع و پالت رنگ</span>
+              </div>
+            </button>
+
+            <button type="button" class="calc-step-tab" data-step="4" role="tab" aria-selected="false">
+              <span class="tab-circle">۴</span>
+              <div class="tab-label">
+                <span class="tab-title">پیش‌فاکتور و ارسال</span>
+                <span class="tab-sub">متن نهایی تلگرام/بله</span>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <form id="order-calculator-form" onsubmit="return false;" class="calc-form">
+          <!-- Honeypot Anti-Spam Hidden Trap Field -->
+          <input type="text" name="website_hp" id="contact-calc-hp" class="hp-field" style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); clip-path: inset(50%); border: 0;" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+          <div class="calc-steps-body">
+
+            <!-- ==============================================
+                 STEP 1: CHOOSE DESIGN TIER
+                 ============================================== -->
+            <div class="calc-step active" data-step="1" role="tabpanel">
+              <div class="step-inner-heading">
+                <h3>مرحله ۱: انتخاب پلن طراحی مورد نظر</h3>
+                <p>سبک ارائه خود را بر اساس نوع محتوا و کاربرد جلسه انتخاب کنید:</p>
+              </div>
+
+              <div class="calc-tiers-grid" role="radiogroup" aria-label="پلن‌های طراحی">
+                
+                <!-- TIER 1: PDF (Red) -->
+                <label class="calc-tier-card theme-red" for="tier-pdf">
+                  <input type="radio" name="order_tier" id="tier-pdf" value="pdf" data-name="پی دی اف (PDF)" data-price-tier="pdf" data-price="70000">
+                  <div class="tier-card-inner">
+                    <div class="tier-head">
+                      <span class="tier-tag">سند ایستا و چاپی</span>
+                      <h3>پی دی اف (PDF)</h3>
+                    </div>
+                    <div class="tier-desc">متن‌ها و گرافیک‌های ایستا بدون افکت حرکتی، خروجی فایل pdf.</div>
+                    <div class="tier-price-row">
+                      <span class="price-val" data-price-of="pdf">۷۰,۰۰۰</span>
+                      <span class="price-unit">تومان / هر اسلاید</span>
+                    </div>
+                    <div class="tier-bulk-pill">تخفیف ویژه سفارش‌های بالای ۲۰ اسلاید (توافقی در گفتگو)</div>
+                    <div class="tier-select-indicator" aria-hidden="true"></div>
+                  </div>
+                </label>
+
+                <!-- TIER 2: PRESENTATION (Featured / Center) -->
+                <label class="calc-tier-card theme-presentation is-featured" for="tier-presentation">
+                  <input type="radio" name="order_tier" id="tier-presentation" value="presentation" data-name="پرزنتیشن حرفه‌ای" data-price-tier="presentation" data-price="150000" checked>
+                  <div class="tier-card-inner">
+                    <span class="featured-badge">پیشنهاد ویژه</span>
+                    <div class="tier-head">
+                      <span class="tier-tag">سازمانی و تجاری</span>
+                      <h3>پرزنتیشن حرفه‌ای</h3>
+                    </div>
+                    <div class="tier-desc">افکت‌های بولت‌پوینت، زوم‌های تعاملی و موشن اسلایدها، خروجی فایل pptx.</div>
+                    <div class="tier-price-row">
+                      <span class="price-val" data-price-of="presentation">۱۵۰,۰۰۰</span>
+                      <span class="price-unit">تومان / هر اسلاید</span>
+                    </div>
+                    <div class="tier-select-indicator" aria-hidden="true"></div>
+                  </div>
+                </label>
+
+                <!-- TIER 3: DEFENSE (Emerald) -->
+                <label class="calc-tier-card theme-defense" for="tier-defense">
+                  <input type="radio" name="order_tier" id="tier-defense" value="defense" data-name="دفاع پایان‌نامه" data-price-tier="defense" data-price="100000">
+                  <div class="tier-card-inner">
+                    <div class="tier-head">
+                      <span class="tier-tag">ویژه ارشد و دکتری</span>
+                      <h3>دفاع پایان‌نامه</h3>
+                    </div>
+                    <div class="tier-desc">۵ فصله استاندارد داوری، زوم‌های پله‌ای ساب‌پلات‌ها و موشن آکادمیک، خروجی pptx.</div>
+                    <div class="tier-price-row">
+                      <span class="price-val" data-price-of="defense">۱۰۰,۰۰۰</span>
+                      <span class="price-unit">تومان / هر اسلاید</span>
+                    </div>
+                    <div class="tier-select-indicator" aria-hidden="true"></div>
+                  </div>
+                </label>
+
+              </div>
+
+              <div class="calc-nav-buttons">
+                <button type="button" class="btn-step-next" aria-label="مرحله بعدی: تعداد اسلایدها">
+                  <span>مرحله بعدی: تعداد اسلایدها</span>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- ==============================================
+                 STEP 2: NUMBER OF SLIDES
+                 ============================================== -->
+            <div class="calc-step" data-step="2" role="tabpanel">
+              <div class="step-inner-heading">
+                <h3>مرحله ۲: تعیین تعداد اسلایدهای مورد نیاز</h3>
+                <p>تعداد اسلایدها را به صورت دستی یا از طریق نوار لغزنده مشخص کنید:</p>
+              </div>
+
+              <div class="calc-section-block">
+                <div class="calc-block-header-row">
+                  <label class="calc-block-label" for="calcSlideInput">
+                    <span>حجم فایل یا اسلایدها:</span>
+                  </label>
+                  <div class="calc-stepper-wrap">
+                    <button type="button" class="stepper-btn" id="slideDecBtn" aria-label="کاهش اسلاید">−</button>
+                    <input type="number" id="calcSlideInput" min="5" max="150" value="15" class="slide-number-input" aria-label="تعداد دقیق اسلایدها">
+                    <button type="button" class="stepper-btn" id="slideIncBtn" aria-label="افزایش اسلاید">+</button>
+                    <span class="stepper-label">اسلاید</span>
+                  </div>
+                </div>
+
+                <div class="calc-range-wrap">
+                  <input type="range" id="calcSlideRange" min="5" max="100" value="15" step="1" aria-label="نوار انتخاب تعداد اسلاید">
+                  <div class="calc-range-marks">
+                    <span>۵ اسلاید</span>
+                    <span>۲۵ اسلاید</span>
+                    <span>۵۰ اسلاید</span>
+                    <span>۷۵ اسلاید</span>
+                    <span>۱۰۰ اسلاید</span>
+                  </div>
+                </div>
+
+                <!-- Quick Chips -->
+                <div class="calc-quick-chips">
+                  <span class="chips-title">انتخاب سریع:</span>
+                  <button type="button" class="calc-chip" data-slides="10">۱۰ اسلاید</button>
+                  <button type="button" class="calc-chip active" data-slides="15">۱۵ اسلاید</button>
+                  <button type="button" class="calc-chip" data-slides="20">۲۰ اسلاید</button>
+                  <button type="button" class="calc-chip" data-slides="30">۳۰ اسلاید</button>
+                  <button type="button" class="calc-chip" data-slides="40">۴۰ اسلاید</button>
+                </div>
+
+                <div class="step2-estimate-box">
+                  <span>برآورد هزینه تا این مرحله:</span>
+                  <strong id="step2LiveTotal">۲,۲۵۰,۰۰۰ تومان</strong>
+                </div>
+
+                <!-- Bulk discount notice for PDF > 20 slides -->
+                <div class="bulk-discount-notice" id="bulkDiscountNotice" style="display: none;">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <line x1="12" y1="8" x2="12" y2="12"></line>
+                    <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                  </svg>
+                  <div>
+                    <strong>پیشنهاد ویژه سفارش‌های پرحجم PDF (بالای ۲۰ اسلاید):</strong>
+                    <p>برای جزوات درسی و اسلایدهای پرحجم آموزشی، هزینه کل به صورت توافقی و با تخفیف ویژه در گفتگوی تلگرام یا بله تعیین می‌شود.</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="calc-nav-buttons">
+                <button type="button" class="btn-step-prev" aria-label="بازگشت به انتخاب پلن">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                  <span>بازگشت به پلن‌ها</span>
+                </button>
+                <button type="button" class="btn-step-next" aria-label="مرحله بعدی: مشخصات پروژه">
+                  <span>مرحله بعدی: مشخصات و تم</span>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- ==============================================
+                 STEP 3: SUBJECT, COLOR THEME & MESSAGE
+                 ============================================== -->
+            <div class="calc-step" data-step="3" role="tabpanel">
+              <div class="step-inner-heading">
+                <h3>مرحله ۳: موضوع، تم رنگی و پیام اختصاصی</h3>
+                <p>اطلاعات کلی ارائه را مشخص کنید تا در متن سفارش درج شود:</p>
+              </div>
+
+              <div class="calc-grid-two-cols">
+                <!-- Subject -->
+                <div class="calc-form-group">
+                  <label for="order_subject" class="calc-block-label">
+                    <span>موضوع یا عنوان ارائه</span>
+                  </label>
+                  <input type="text" id="order_subject" class="calc-input" placeholder="مثلاً: دفاع پایان‌نامه هوش مصنوعی، معرفی محصول شرکتی..." autocomplete="off">
+                </div>
+
+                <!-- Color Theme -->
+                <div class="calc-form-group">
+                  <label for="order_color" class="calc-block-label">
+                    <span>تم و رنگ‌بندی مدنظر</span>
+                  </label>
+                  <input type="text" id="order_color" class="calc-input" placeholder="مثلاً: آبی (یا هر رنگ دلخواه / پالت اختصاصی)">
+                  <div class="calc-field-hint">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+                    <span>کافیست حتی یک رنگ (مثلاً «آبی») بنویسید تا پالت متناسب با موضوع را خودمان بسازیم؛ در صورت تمایل می‌توانید کدهای رنگی یا تم سازمانی خاص خود را نیز درج کنید.</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Personal Message -->
+              <div class="calc-form-group" style="margin-top: 10px;">
+                <label for="order_message" class="calc-block-label">
+                  <span>توضیحات تکمیلی یا پیام اختصاصی <small style="font-weight: 500; color: #64748B;">(اختیاری)</small></span>
+                </label>
+                <textarea id="order_message" class="calc-textarea" rows="3" placeholder="اگر نکته خاصی مدنظرتان است (مانند موعد مدنظر، نسخه پاورپوینت یا جزئیات فایل اولیه)، اینجا بنویسید..."></textarea>
+              </div>
+
+              <div class="calc-nav-buttons">
+                <button type="button" class="btn-step-prev" aria-label="بازگشت به تعداد اسلایدها">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                  <span>بازگشت به اسلایدها</span>
+                </button>
+                <button type="button" class="btn-step-next" aria-label="مرحله بعدی: پیش‌فاکتور و ارسال">
+                  <span>مشاهده پیش‌فاکتور و متن سفارش</span>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- ==============================================
+                 STEP 4: SUMMARY, COPY & SEND ACTIONS
+                 ============================================== -->
+            <div class="calc-step" data-step="4" role="tabpanel">
+              <div class="step-inner-heading">
+                <h3>مرحله ۴: پیش‌فاکتور نهایی و متن آماده سفارش</h3>
+                <p>متن خودکار زیر آماده است؛ می‌توانید آن را کپی کرده یا مستقیماً در تلگرام یا بله ارسال نمایید:</p>
+              </div>
+
+              <div class="calc-summary-card">
+                
+                <div class="calc-summary-top">
+                  <div class="summary-details">
+                    <div class="summary-tier-badge" id="summaryTierBadge">پلن پرزنتیشن حرفه‌ای</div>
+                    <div class="summary-calc-breakdown">
+                      <span id="summarySlideCount">۱۵</span> اسلاید × <span id="summaryUnitPrice">۱۵۰,۰۰۰</span> تومان
+                    </div>
+                    <div class="summary-bulk-pill" id="summaryBulkPill" style="display: none;">
+                      تخفیف ویژه سفارش پرحجم (توافق در گفتگو)
+                    </div>
+                  </div>
+                  <div class="summary-total-box">
+                    <span class="total-label">برآورد کل هزینه:</span>
+                    <div class="total-price-wrap">
+                      <span class="total-amount" id="calcTotalPrice">۲,۲۵۰,۰۰۰</span>
+                      <span class="total-currency">تومان</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- THE GENERATED TEXT READY TO COPY & PASTE -->
+                <div class="generated-text-wrapper">
+                  <div class="generated-header">
+                    <div class="gen-title">
+                      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                      <span>متن خودکار سفارش شما (جهت ارسال به تلگرام / بله):</span>
+                    </div>
+                    <span class="gen-badge">آماده ارسال</span>
+                  </div>
+                  <textarea id="calcGeneratedText" class="generated-textarea" readonly rows="7" aria-label="متن نهایی سفارش جهت کپی"></textarea>
+                </div>
+
+                <!-- ACTION BUTTONS: COPY, TELEGRAM, BALE -->
+                <div class="calc-actions-grid">
+                  
+                  <!-- 1. Copy Button -->
+                  <button type="button" class="calc-btn btn-copy" id="copyOrderBtn" aria-label="کپی متن کامل سفارش">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                      <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                    </svg>
+                    <span id="copyBtnText">کپی متن سفارش</span>
+                  </button>
+
+                  <!-- 2. Telegram Button -->
+                  <a href="https://t.me/slidecraft" target="_blank" rel="noopener noreferrer" class="calc-btn btn-telegram" id="sendTelegramBtn" aria-label="ارسال سفارش در تلگرام">
+                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M21.5 2L2 9.5l7.5 3L17 6.5l-5.5 8L16 21.5 21.5 2z"></path>
+                    </svg>
+                    <span>ارسال در تلگرام (@slidecraft)</span>
+                  </a>
+
+                  <!-- 3. Bale Button -->
+                  <a href="https://ble.ir/slidecraft" target="_blank" rel="noopener noreferrer" class="calc-btn btn-bale" id="sendBaleBtn" aria-label="ارسال سفارش در پیام‌رسان بله">
+                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+                    </svg>
+                    <span>ارسال در پیام‌رسان بله</span>
+                  </a>
+
+                </div>
+
+              </div>
+
+              <div class="calc-nav-buttons">
+                <button type="button" class="btn-step-prev" aria-label="ویرایش اطلاعات قبلی">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                  <span>ویرایش مشخصات سفارش</span>
+                </button>
+              </div>
+            </div>
+
+          </div>
+
+        </form>
+      </div>
+    </section>
+
+    <!-- Direct Contact Section -->
+    <section class="about-section" id="direct-contact" aria-labelledby="direct-contact-title" style="max-width: 1200px; margin: 0 auto 80px; padding: 0 20px;">
+      <div class="section-header-center">
+        <span class="section-tag">ارتباط مستقیم</span>
+        <h2 class="section-main-title" id="direct-contact-title">راه‌های ارتباط با کارشناسان اسلایدکرفت</h2>
+        <p class="section-desc">می‌توانید فایل‌های متنی یا سوالات خود را مستقیماً از طریق تلگرام یا واتساپ برای طراحان ما ارسال کنید.</p>
+      </div>
+
+      <div class="values-grid">
+        
+        <div class="value-card" style="text-align: center;">
+          <div class="value-icon-box" style="margin: 0 auto 16px;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
+              <path d="M21.5 2L2 9.5l7.5 3L17 6.5l-5.5 8L16 21.5 21.5 2z"></path>
+            </svg>
+          </div>
+          <h3>ارتباط سریع در تلگرام</h3>
+          <p>پاسخگویی آنی، بررسی پروپوزال و پیش‌نمایش فایل‌های طراحی‌شده.</p>
+          <a href="https://t.me/slidecraft" target="_blank" rel="noopener noreferrer" aria-label="ارسال پیام به کانال و پشتیبانی تلگرام اسلایدکرفت" class="choice-btn primary-btn" style="margin-top: 15px; display: inline-block; padding: 10px 20px; border-radius: 10px; text-decoration: none;">
+            ارسال پیام در تلگرام (@slidecraft)
+          </a>
+        </div>
+
+        <div class="value-card" style="text-align: center;">
+          <div class="value-icon-box" style="margin: 0 auto 16px;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
+              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+            </svg>
+          </div>
+          <h3>پشتیبانی واتساپ</h3>
+          <p>ثبت سفارش‌های فوری، استعلام هزینه و مشاوره تلفنی.</p>
+          <a href="https://wa.me/989120000000" target="_blank" rel="noopener noreferrer" aria-label="ارتباط مستقیم در پیام‌رسان واتساپ با کارشناسان اسلایدکرفت" class="choice-btn outline-btn" style="margin-top: 15px; display: inline-block; padding: 10px 20px; border-radius: 10px; text-decoration: none;">
+            چت مستقیم واتساپ
+          </a>
+        </div>
+
+        <div class="value-card" style="text-align: center;">
+          <div class="value-icon-box" style="margin: 0 auto 16px;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+              <polyline points="22,6 12,13 2,6"></polyline>
+            </svg>
+          </div>
+          <h3>مکاتبه ایمیلی</h3>
+          <p>ارسال فایل‌های رسمی، قراردادهای شرکتی و فاکتورها.</p>
+          <a href="mailto:info@slidecraft.ir" aria-label="ارسال ایمیل به info@slidecraft.ir" class="choice-btn outline-btn" style="margin-top: 15px; display: inline-block; padding: 10px 20px; border-radius: 10px; text-decoration: none;">
+            info@slidecraft.ir
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="wrap" id="faq" aria-labelledby="faq-title" dir="rtl" style="margin-top: 40px; margin-bottom: 40px;">
+      <div class="faq-header-center">
+        <span class="faq-badge"><span class="faq-badge-dot" aria-hidden="true"></span> سوالات متداول</span>
+        <h2 class="question" id="faq-title">سوالات پیش از ثبت سفارش</h2>
+        <p class="faq-subtitle">اطلاعات ضروری درباره نحوه تحویل فایل‌ها، سفارش‌های اضطراری و حفظ محرمانگی</p>
+      </div>
+
+      <div class="faq-split-container">
+        
+        <div class="faq-nav-list" role="tablist" aria-label="لیست سوالات پیش از سفارش">
+          <button type="button" class="faq-nav-item active" id="faq-tab-0" role="tab" aria-selected="true" aria-controls="faq-answer-body" data-index="0" data-question="نحوه تحویل فایل‌ها و امکان ویرایش چگونه است؟" data-answer="فایل‌های نهایی به صورت فایل لایه‌باز PPTX (پاورپوینت قابل ویرایش) به همراه نسخه PDF تحویل داده می‌شوند تا بتوانید متون یا فونت‌ها را به راحتی ادیت کنید.">
+            <div class="faq-item-row">
+              <span class="faq-item-num">۰۱</span>
+              <span class="q">نحوه تحویل فایل‌ها و امکان ویرایش چگونه است؟</span>
+              <span class="faq-item-arrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="15 18 9 12 15 6"></polyline></svg>
+              </span>
+            </div>
+            <div class="faq-inline-answer">فایل‌های نهایی به صورت فایل لایه‌باز PPTX (پاورپوینت قابل ویرایش) به همراه نسخه PDF تحویل داده می‌شوند تا بتوانید متون یا فونت‌ها را به راحتی ادیت کنید.</div>
+          </button>
+
+          <button type="button" class="faq-nav-item" id="faq-tab-1" role="tab" aria-selected="false" aria-controls="faq-answer-body" data-index="1" data-question="آیا امکان تحویل سفارش اضطراری زیر ۲۴ ساعت وجود دارد؟" data-answer="بله، برای سفارش‌های اضطراری و دفاع فوری می‌توانید از طریق تلگرام یا فرم تماس با کارشناسان ما هماهنگ کنید تا در اولویت فوق‌العاده طراحی قرار گیرد.">
+            <div class="faq-item-row">
+              <span class="faq-item-num">۰۲</span>
+              <span class="q">آیا امکان تحویل سفارش اضطراری زیر ۲۴ ساعت وجود دارد؟</span>
+              <span class="faq-item-arrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="15 18 9 12 15 6"></polyline></svg>
+              </span>
+            </div>
+            <div class="faq-inline-answer">بله، برای سفارش‌های اضطراری و دفاع فوری می‌توانید از طریق تلگرام یا فرم تماس با کارشناسان ما هماهنگ کنید تا در اولویت فوق‌العاده طراحی قرار گیرد.</div>
+          </button>
+
+          <button type="button" class="faq-nav-item" id="faq-tab-2" role="tab" aria-selected="false" aria-controls="faq-answer-body" data-index="2" data-question="آیا اطلاعات پایان‌نامه و پروژه‌های شرکتی محرمانه می‌ماند؟" data-answer="۱۰۰٪. اسلایدکرفت حفظ کامل محرمانگی تمام فایل‌های علمی، پروپوزال‌ها و اطلاعات تجاری مشتریان را به عنوان اصلی‌ترین تعهد کاری خود تضمین می‌نماید.">
+            <div class="faq-item-row">
+              <span class="faq-item-num">۰۳</span>
+              <span class="q">آیا اطلاعات پایان‌نامه و پروژه‌های شرکتی محرمانه می‌ماند؟</span>
+              <span class="faq-item-arrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="15 18 9 12 15 6"></polyline></svg>
+              </span>
+            </div>
+            <div class="faq-inline-answer">۱۰۰٪. اسلایدکرفت حفظ کامل محرمانگی تمام فایل‌های علمی، پروپوزال‌ها و اطلاعات تجاری مشتریان را به عنوان اصلی‌ترین تعهد کاری خود تضمین می‌نماید.</div>
+          </button>
+        </div>
+
+        <div class="faq-display-card" role="tabpanel" id="faq-answer-body" aria-labelledby="faq-tab-0" aria-live="polite">
+          <div class="faq-card-top">
+            <span class="faq-topic-tag">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+              پاسخ رسمی اسلایدکرفت
+            </span>
+            <span class="faq-counter-badge" id="faq-counter-badge">سوال ۱ از ۳</span>
+          </div>
+          
+          <div class="faq-answer-body" id="faq-answer-body">
+            <h3 class="faq-active-title" id="faq-active-title">نحوه تحویل فایل‌ها و امکان ویرایش چگونه است؟</h3>
+            <p class="faq-active-desc" id="faq-active-desc">فایل‌های نهایی به صورت فایل لایه‌باز PPTX (پاورپوینت قابل ویرایش) به همراه نسخه PDF تحویل داده می‌شوند تا بتوانید متون یا فونت‌ها را به راحتی ادیت کنید.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+<div class="floating-contact-widget" role="complementary" aria-label="ابزار ارتباط سریع شناور">
+    <a href="https://t.me/slidecraft" target="_blank" rel="noopener noreferrer" class="float-btn telegram-btn"
+      aria-label="ارتباط در تلگرام با پشتیبانی اسلایدکرفت">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
+        <path d="M21.5 2L2 9.5l7.5 3L17 6.5l-5.5 8L16 21.5 21.5 2z" />
+      </svg>
+    </a>
+    <a href="https://wa.me/989120000000" target="_blank" rel="noopener noreferrer" class="float-btn whatsapp-btn"
+      aria-label="ارتباط در واتساپ با پشتیبانی اسلایدکرفت">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
+        <path
+          d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+      </svg>
+    </a>
+  </div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/contact.js' %}" defer></script>
+{% endblock %}

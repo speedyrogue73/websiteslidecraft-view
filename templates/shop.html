@@ -1,0 +1,260 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}فروشگاه قالب‌های آماده پاورپوینت | SlideCraft Store{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/shop.css' %}">
+{% endblock %}
+
+{% block content %}
+<main id="main-content" role="main" class="shop-main-container">
+
+    <section class="shop-hero-section" aria-labelledby="shop-heading">
+      <h1 class="h1-shop" id="shop-heading">قالب‌های آماده پاورپوینت</h1>
+      <p class="shop-subheading">مجموعه‌ای از ارائه‌های استاندارد، انیمیشن‌دار و قابل ویرایش برای جلسات دفاع، پچ‌دک و
+        گزارش‌های شرکتی</p>
+
+      <div class="shop-stats-grid" role="region" aria-label="آمار فروشگاه">
+        <div class="stat-pill">
+          <span class="stat-number">+۵۰</span>
+          <span class="stat-label">قالب طراحی‌شده</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-number">۱۰۰٪</span>
+          <span class="stat-label">قابل ویرایش در پاورپوینت</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-number">تحویل آنی</span>
+          <span class="stat-label">دانلود بلافاصله پس از ثبت</span>
+        </div>
+      </div>
+
+      <div class="goal-chips-container" role="toolbar" aria-label="فیلترهای موضوعی قالب‌ها">
+        <span class="chips-title" id="chips-title-label">موضوع ارائه:</span>
+        <button type="button" class="goal-chip active" data-goal="all" aria-pressed="true">همه قالب‌ها</button>
+        <button type="button" class="goal-chip" data-goal="Academic" aria-pressed="false">دفاع و پایان‌نامه</button>
+        <button type="button" class="goal-chip" data-goal="business" aria-pressed="false">پچ‌دک و شرکتی</button>
+        <button type="button" class="goal-chip" data-goal="educational" aria-pressed="false">آموزشی و وبینار</button>
+        <button type="button" class="goal-chip" data-goal="infographic" aria-pressed="false">اینفوگرافیک و چارت</button>
+      </div>
+    </section>
+
+    <div class="shop-toolbar" role="region" aria-label="ابزارهای جستجو و مرتب‌سازی">
+      <div class="search-box-wrapper">
+        <svg class="search-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input type="text" id="shop-search-input" class="shop-search-input"
+          value="{{ search_query|default:'' }}"
+          placeholder="جستجو در قالب‌ها (دفاع، پچ‌دک، مالی، پزشکی...)" aria-label="جستجو در بین قالب‌های آماده پاورپوینت">
+        <button type="button" id="clear-search-btn" class="clear-search-btn" aria-label="پاکسازی متن جستجو"
+          style="display:none;">✕</button>
+      </div>
+
+      <div class="toolbar-actions-right">
+        <div class="results-counter" id="results-count-badge" aria-live="polite">در حال بارگذاری...</div>
+        <div class="sort-select-wrapper">
+          <label id="sort-select-label">مرتب‌سازی:</label>
+          <div class="custom-dropdown-container" id="custom-sort-dropdown">
+            <button type="button" class="custom-dropdown-trigger" id="sort-dropdown-trigger" aria-haspopup="listbox"
+              aria-expanded="false" aria-labelledby="sort-select-label sort-dropdown-trigger" aria-controls="sort-dropdown-menu">
+              <span class="dropdown-selected-label">جدیدترین</span>
+              <svg class="dropdown-chevron-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2.2" aria-hidden="true" focusable="false">
+                <path d="M6 9l6 6 6-6" />
+              </svg>
+            </button>
+            <div class="custom-dropdown-menu" id="sort-dropdown-menu" role="listbox" aria-labelledby="sort-select-label">
+              <div class="dropdown-option-item active" role="option" tabindex="0" aria-selected="true" data-value="newest">جدیدترین</div>
+              <div class="dropdown-option-item" role="option" tabindex="0" aria-selected="false" data-value="popular">محبوب‌ترین</div>
+              <div class="dropdown-option-item" role="option" tabindex="0" aria-selected="false" data-value="price-asc">ارزان‌ترین</div>
+              <div class="dropdown-option-item" role="option" tabindex="0" aria-selected="false" data-value="price-desc">گران‌ترین</div>
+            </div>
+            <select id="shop-sort-select" class="sort-select-hidden" style="display:none;" aria-label="گزینه مرتب‌سازی">
+              <option value="newest" selected>جدیدترین</option>
+              <option value="popular">محبوب‌ترین</option>
+              <option value="price-asc">ارزان‌ترین</option>
+              <option value="price-desc">گران‌ترین</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="main-portfolio-wrapper">
+
+      <aside class="filters-card-wrapper" aria-label="فیلترهای پیشرفته قالب‌ها">
+        <div class="filters-card">
+
+          <div class="filter-header-title">
+            <span>فیلترهای جستجو</span>
+            <button type="button" id="reset-all-filters-btn" class="reset-filters-btn" aria-label="پاکسازی و بازنشانی تمام فیلترها">پاکسازی فیلترها</button>
+          </div>
+
+          <div class="filter-group" role="group" aria-labelledby="filter-group-cat-title">
+            <label id="filter-group-cat-title">دسته‌بندی</label>
+            <div class="filter-buttons-container">
+              <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">همه</button>
+              <button type="button" class="filter-btn" data-filter="Academic" aria-pressed="false">دانشگاهی و دفاع</button>
+              <button type="button" class="filter-btn" data-filter="business" aria-pressed="false">شرکتی و بیزنس</button>
+              <button type="button" class="filter-btn" data-filter="educational" aria-pressed="false">آموزشی</button>
+              <button type="button" class="filter-btn" data-filter="infographic" aria-pressed="false">اینفوگرافیک</button>
+            </div>
+          </div>
+
+          <div class="filter-group" role="group" aria-labelledby="filter-group-format-title">
+            <label id="filter-group-format-title">فرمت فایل</label>
+            <div class="filter-buttons-container">
+              <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">همه</button>
+              <button type="button" class="filter-btn" data-filter="presentation" aria-pressed="false">PPTX پاورپوینت</button>
+              <button type="button" class="filter-btn" data-filter="pdf" aria-pressed="false">PDF دیجیتال</button>
+            </div>
+          </div>
+
+          <div class="filter-group" role="group" aria-labelledby="filter-group-slides-title">
+            <label id="filter-group-slides-title">تعداد اسلاید</label>
+            <div class="filter-buttons-container">
+              <button type="button" class="radio active" data-filter="all" aria-pressed="true">همه</button>
+              <button type="button" class="radio" data-filter="15-less" aria-pressed="false">کمتر از ۱۵</button>
+              <button type="button" class="radio" data-filter="15-25" aria-pressed="false">۱۵ تا ۲۵</button>
+              <button type="button" class="radio" data-filter="25-more" aria-pressed="false">بیشتر از ۲۵</button>
+            </div>
+          </div>
+
+          <div class="sidebar-promo-card">
+            <h2>سفارش طراحی اختصاصی</h2>
+            <p>می‌خواهید پاورپوینت شما از صفر متناسب با برندتان طراحی شود؟</p>
+            <a href="/contact/" class="sidebar-promo-btn">ثبت سفارش اختصاصی ←</a>
+          </div>
+
+        </div>
+      </aside>
+
+      <section class="slider-wrapper" aria-label="لیست قالب‌های پاورپوینت">
+        <h2 class="sr-only">کاتالوگ و لیست قالب‌های آماده</h2>
+        <div class="slider-container shop-grid-container" id="shop-slider-container">
+
+        </div>
+        <div class="empty-shop-state" id="empty-shop-state" style="display: none;" role="status">
+          <h3>قالبی با مشخصات انتخابی یافت نشد</h3>
+          <p>لطفا عبارات دیگری را جستجو کنید یا فیلترها را پاکسازی نمایید.</p>
+          <button type="button" class="empty-reset-btn" id="empty-reset-btn">مشاهده همه قالب‌ها</button>
+        </div>
+        <nav class="pagination" id="pagination" aria-label="صفحات فروشگاه"></nav>
+      </section>
+
+    </div>
+  </main>
+
+  <div class="template-lightbox-modal" id="template-gallery-lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-template-title" aria-describedby="modal-template-desc" tabindex="-1">
+    <div class="lightbox-backdrop" id="lightbox-gallery-backdrop"></div>
+    <div class="lightbox-modal-content">
+      <button type="button" class="lightbox-modal-close" id="lightbox-gallery-close" aria-label="بستن پنجره پیش‌نمایش">✕</button>
+
+      <div class="lightbox-modal-grid">
+
+        <div class="lightbox-gallery-preview-wrapper">
+          <div class="slide-main-frame" id="slide-main-frame">
+            <button type="button" class="slide-nav-btn slide-prev-btn" id="modal-slide-prev" aria-label="اسلاید قبلی">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+            
+            <img id="modal-slide-img" src="" alt="پیش‌نمایش اسلاید پاورپوینت" width="800" height="450">
+            
+            <button type="button" class="slide-nav-btn slide-next-btn" id="modal-slide-next" aria-label="اسلاید بعدی">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+            </button>
+
+            <div class="slide-indicator-badge" id="modal-slide-counter">اسلاید ۱ از ۴</div>
+          </div>
+
+          <div class="modal-thumbnails-carousel">
+            <button type="button" class="thumb-carousel-btn thumb-prev-btn" id="modal-thumb-prev" aria-label="مشاهده اسلایدهای قبل">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+
+            <div class="modal-thumbnails-strip" id="modal-thumbnails-strip" role="group" aria-label="ریزتصاویر اسلایدهای قالب"></div>
+
+            <button type="button" class="thumb-carousel-btn thumb-next-btn" id="modal-thumb-next" aria-label="مشاهده اسلایدهای بعد">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="lightbox-details-wrapper">
+          <div class="modal-badge-row">
+            <span class="modal-badge type" id="modal-type-badge">PPTX</span>
+            <span class="modal-badge slides" id="modal-slides-badge">۲۰ اسلاید</span>
+            <span class="modal-badge rating" id="modal-rating-badge">امتیاز ۴.۹</span>
+          </div>
+
+          <h2 class="modal-template-title" id="modal-template-title">عنوان قالب</h2>
+          <p class="modal-template-desc" id="modal-template-desc">توضیحات قالب آماده اسلایدکرفت...</p>
+
+          <div class="modal-features-box">
+            <h3>مشخصات اصلی قالب:</h3>
+            <ul class="modal-features-list" id="modal-features-list">
+
+            </ul>
+          </div>
+
+          <div class="modal-purchase-options">
+            <label class="option-card active" id="option-raw">
+              <input type="radio" name="modal-order-option" value="raw" checked>
+              <div class="option-text">
+                <span class="opt-title">دانلود فایل خام قالب</span>
+                <span class="opt-desc">ویرایش مستقیم توسط شما</span>
+              </div>
+            </label>
+            <label class="option-card" id="option-custom">
+              <input type="radio" name="modal-order-option" value="custom">
+              <div class="option-text">
+                <span class="opt-title">قالب + جای‌گذاری متن توسط طراح</span>
+                <span class="opt-desc">تحویل فایل کامل آماده ارائه (+۱۵۰,۰۰۰ تومان)</span>
+              </div>
+            </label>
+          </div>
+
+          <div class="modal-price-strip">
+            <div class="price-box">
+              <span class="old-price" id="modal-old-price"></span>
+              <span class="current-price" id="modal-current-price">۱۲۹,۰۰۰ تومان</span>
+            </div>
+          </div>
+
+          <div class="modal-actions-row">
+            <a href="#" target="_blank" rel="noopener" class="modal-btn telegram-order-btn" id="modal-telegram-btn">
+              سفارش سریع در تلگرام
+            </a>
+            <a href="#" class="modal-btn outline-detail-btn" id="modal-detail-link">
+              جزئیات کامل ←
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+<div class="floating-contact-widget">
+    <a href="https://t.me/slidecraft" target="_blank" rel="noopener" class="float-btn telegram-btn"
+      aria-label="ارتباط در تلگرام">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M21.5 2L2 9.5l7.5 3L17 6.5l-5.5 8L16 21.5 21.5 2z" />
+      </svg>
+    </a>
+    <a href="https://wa.me/989120000000" target="_blank" rel="noopener" class="float-btn whatsapp-btn"
+      aria-label="ارتباط در واتساپ">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path
+          d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+      </svg>
+    </a>
+  </div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/shop.js' %}" defer></script>
+{% endblock %}

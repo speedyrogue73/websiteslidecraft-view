@@ -1,0 +1,559 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}طراحی پاورپوینت حرفه‌ای و اختصاصی | اسلایدکرفت{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/home.css' %}">
+{% endblock %}
+
+{% block content %}
+<main id="main-content" role="main">
+    <section class="hero-section" aria-labelledby="hero-title">
+      <h1 id="hero-title">طراحی پاورپوینت حرفه‌ای و اختصاصی</h1>
+      <p>
+        خدمات طراحی و ساخت پاورپوینت حرفه‌ای برای ارائه‌های دانشگاهی، دفاع پایان‌نامه،
+        سمینارها و جلسات شرکتی. اگر به دنبال سفارش پاورپوینت حرفه‌ای با اسلایدهای
+        استاندارد، طراحی بصری جذاب و انتقال مؤثر محتوا هستید، اسلایدکرفت
+        طراحی اسلاید و ساخت پاورپوینت را به‌صورت کاملاً اختصاصی انجام می‌دهد.
+      </p>
+      <a href="/shop/" class="hero-btn">
+        سفارش پاورپوینت حرفه‌ای | تحویل سریع
+      </a>
+    </section>
+
+    <figure class="image-box" aria-label="نمونه پروژه‌های پاورپوینت">
+      <img src="{% static 'images/slogan.webp' %}"
+        alt="نمونه طراحی پاورپوینت حرفه‌ای: ساخت اسلاید اختصاصی و خدمات سفارشی پاورپوینت برای ارائه بیزنس و دانشگاه"
+        width="1960" height="1000" loading="eager" decoding="async" fetchpriority="high">
+    </figure>
+
+    <section class="stats" aria-label="آمار پروژه‌ها">
+      <div class="stat-item">
+        <div class="stat-number">67</div>
+        <div class="stat-label">پروژه زیرنویس شده</div>
+      </div>
+
+      <div class="stat-item">
+        <div class="stat-number">737</div>
+        <div class="stat-label">پروژه Office شده</div>
+      </div>
+
+      <div class="stat-item">
+        <div class="stat-number">63</div>
+        <div class="stat-label">پروژه مقاله شده</div>
+      </div>
+    </section>
+
+    <section class="pricing-section" aria-labelledby="pricing-title" id="pricing">
+      <div class="pricing-container">
+
+        <div class="pricing-header-wrap">
+          <span class="pricing-subtag">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+              <line x1="3" y1="9" x2="21" y2="9"></line>
+              <line x1="9" y1="21" x2="9" y2="9"></line>
+            </svg>
+            تعرفه شفاف و مقایسه امکانات
+          </span>
+          <h2 id="pricing-title">مقایسه تخصصی گزینه‌ها و امکانات طراحی پاورپوینت</h2>
+          <p>
+            تمام جزئیات شفاف است؛ تفاوت دقیق ۳ پلن را بر اساس نوع فایل، ساختار علمی و انیمیشن‌ها بررسی کنید:
+          </p>
+        </div>
+
+        <div class="matrix-wrapper">
+          <table class="matrix-table" aria-label="جدول مقایسه امکانات پکیج‌های طراحی پاورپوینت">
+            <thead>
+              <tr>
+                <th class="col-feature">
+                  <div class="col-feature-title">سطح و قابلیت‌ها</div>
+                  <p class="col-feature-sub">بررسی امکانات هر پکیج بر اساس نوع ارائه</p>
+                </th>
+
+                <!-- TIER 1: پی دی اف (قرمز) -->
+                <th class="col-tier theme-red pdf-col">
+                  <div class="tier-head-card">
+                    <span class="tier-tag">ساده و کلاسی</span>
+                    <h3>پی دی اف (PDF)</h3>
+                    <div class="tier-price" data-price-slash="pdf">۷۰/۰۰۰</div>
+                    <div class="tier-unit">تومان / هر اسلاید</div>
+                    <a href="/contact/?style=pdf" class="matrix-btn">انتخاب پلن PDF</a>
+                    <span class="tier-bulk-note">تخفیف ویژه سفارش‌های بالای ۲۰ اسلاید در گفتگو</span>
+                  </div>
+                </th>
+
+                <!-- TIER 2: پرزنتیشن (در مرکز - پیشنهاد ویژه) -->
+                <th class="col-tier presentation-featured">
+                  <span class="featured-col-pill">پیشنهاد ویژه</span>
+                  <div class="tier-head-card">
+                    <span class="tier-tag">سازمانی و تجاری</span>
+                    <h3>پرزنتیشن</h3>
+                    <div class="tier-price" data-price-slash="presentation">۱۵۰/۰۰۰</div>
+                    <div class="tier-unit">تومان / هر اسلاید</div>
+                    <a href="/contact/?style=Modern" class="matrix-btn">انتخاب پلن پرزنتیشن</a>
+                  </div>
+                </th>
+
+                <!-- TIER 3: دفاع پایان‌نامه (سبز زمردی) -->
+                <th class="col-tier theme-defense defense-col">
+                  <div class="tier-head-card">
+                    <span class="tier-tag">ویژه ارشد و دکتری</span>
+                    <h3>دفاع پایان‌نامه</h3>
+                    <div class="tier-price" data-price-slash="defense">۱۰۰/۰۰۰</div>
+                    <div class="tier-unit">تومان / هر اسلاید</div>
+                    <a href="/contact/?style=Professional" class="matrix-btn">انتخاب پلن دفاع</a>
+                  </div>
+                </th>
+              </tr>
+            </thead>
+
+            <tbody>
+              <!-- CATEGORY 1: ساختار و هویت بصری -->
+              <tr class="matrix-cat-row">
+                <td colspan="4">۱. ساختار، چینش و رنگ‌بندی</td>
+              </tr>
+              <tr class="matrix-row">
+                <td class="feature-title-cell">
+                  ساختار و دسته‌بندی متن‌ها
+                  <span class="hint">تبدیل متن‌های خام به چیدمان خوانا و استاندارد</span>
+                </td>
+                <td class="pdf-cell"><span class="val-badge red-tag">خلاصه‌سازی و چیدمان ایستا</span></td>
+                <td class="presentation-cell"><span class="val-badge presentation-tag">ساختاربندی سناریومحور</span></td>
+                <td class="defense-cell"><span class="val-badge defense-tag">ساختار استاندارد فصول داوری</span></td>
+              </tr>
+              <tr class="matrix-row">
+                <td class="feature-title-cell">
+                  فهرست و نقشه راه (Agenda)
+                  <span class="hint">نشان‌دادن روند و سرفصل‌های مباحث</span>
+                </td>
+                <td class="pdf-cell"><span class="val-badge red-tag">فهرست شماره‌گذاری‌شده مدون</span></td>
+                <td class="presentation-cell"><span class="val-badge presentation-tag">نقشه راه و روند پویا</span></td>
+                <td class="defense-cell"><span class="val-badge defense-tag">سرفصل فصول با نوار پیشرفت</span></td>
+              </tr>
+              <tr class="matrix-row">
+                <td class="feature-title-cell">
+                  انتخاب پالت رنگ
+                  <span class="hint">تنظیم هارمونی رنگ اسلایدها</span>
+                </td>
+                <td class="pdf-cell"><span class="val-badge red-tag">انتخاب کارفرما یا متناسب با موضوع</span></td>
+                <td class="presentation-cell"><span class="val-badge presentation-tag">انتخاب کارفرما یا متناسب با
+                    موضوع</span></td>
+                <td class="defense-cell"><span class="val-badge defense-tag">انتخاب کارفرما یا متناسب با رشته</span>
+                </td>
+              </tr>
+
+              <!-- CATEGORY 2: نمودارها و المان‌های گرافیکی -->
+              <tr class="matrix-cat-row">
+                <td colspan="4">۲. نمودارها، جداول و المان‌های گرافیکی</td>
+              </tr>
+              <tr class="matrix-row">
+                <td class="feature-title-cell">
+                  رسم نمودارها و جداول آماری
+                  <span class="hint">طراحی چارت‌ها و جداول بر اساس داده‌های پروژه</span>
+                </td>
+                <td class="pdf-cell"><span class="val-badge red-tag">طراحی جداول و رسم انواع نمودار</span></td>
+                <td class="presentation-cell"><span class="val-badge presentation-tag">طراحی جداول و رسم انواع
+                    نمودار</span></td>
+                <td class="defense-cell"><span class="val-badge defense-tag">طراحی جداول و رسم انواع نمودار</span></td>
+              </tr>
+              <tr class="matrix-row">
+                <td class="feature-title-cell">
+                  المان‌ها و اشکال گرافیکی (Objects)
+                  <span class="hint">استفاده از آبجکت‌ها، اشکال و آیکون‌ها</span>
+                </td>
+                <td class="pdf-cell"><span class="val-badge red-tag">آبجکت‌ها و اشکال استاندارد ایستا</span></td>
+                <td class="presentation-cell"><span class="val-badge presentation-tag">ترکیب آبجکت‌ها و المان‌های
+                    بصری</span></td>
+                <td class="defense-cell"><span class="val-badge defense-tag">آبجکت‌های فلوچارتی و دیاگرام‌های
+                    علمی</span></td>
+              </tr>
+
+              <!-- CATEGORY 3: انیمیشن، زوم و پویایی اسلایدها -->
+              <tr class="matrix-cat-row">
+                <td colspan="4">۳. انیمیشن‌ها، زوم و افکت‌های حرکتی</td>
+              </tr>
+              <tr class="matrix-row">
+                <td class="feature-title-cell">
+                  افکت بولت‌پوینت‌ها و متن
+                  <span class="hint">نحوه نمایش نکات کلیدی و متون</span>
+                </td>
+                <td class="pdf-cell"><span class="val-badge no">ندارد (متن و گرافیک ایستا بدون حرکت)</span></td>
+                <td class="presentation-cell"><span class="val-badge presentation-tag">افکت‌های گرافیکی
+                    بولت‌پوینت‌ها</span></td>
+                <td class="defense-cell"><span class="val-badge defense-tag">بولت‌پوینت‌های گام‌به‌گام آکادمیک</span>
+                </td>
+              </tr>
+              <tr class="matrix-row">
+                <td class="feature-title-cell">
+                  افکت‌های زوم و تمرکز دید
+                  <span class="hint">هدایت مخاطب به جزئیات و زیرمباحث</span>
+                </td>
+                <td class="pdf-cell"><span class="val-badge no">ندارد (صفحات ثابت بدون افکت حرکتی)</span></td>
+                <td class="presentation-cell"><span class="val-badge presentation-tag">افکت‌های زوم و پرش‌های تصویری
+                    پویا</span></td>
+                <td class="defense-cell"><span class="val-badge defense-tag">زوم‌های پله‌ای روی ساب‌پلات‌ها و
+                    فصول</span></td>
+              </tr>
+              <tr class="matrix-row">
+                <td class="feature-title-cell">
+                  موشن، انیمیشن‌ها و ترانزیشن
+                  <span class="hint">افکت‌های جابجایی عناصر و ورود به اسلایدها</span>
+                </td>
+                <td class="pdf-cell"><span class="val-badge no">ندارد (فرمت PDF ایستا است)</span></td>
+                <td class="presentation-cell"><span class="val-badge presentation-tag">انیمیشن‌های کامل عناصر و
+                    ترانزیشن</span></td>
+                <td class="defense-cell"><span class="val-badge defense-tag">انیمیشن‌های رسمی و کنترل‌شده</span></td>
+              </tr>
+
+              <!-- CATEGORY 4: خروجی، زمان‌بندی و گارانتی -->
+              <tr class="matrix-cat-row">
+                <td colspan="4">۴. خروجی فایل‌ها، هماهنگی و گارانتی اصلاح</td>
+              </tr>
+              <tr class="matrix-row">
+                <td class="feature-title-cell">
+                  فرمت فایل تحویلی نهایی
+                  <span class="hint">نوع فایل نهایی قابل تحویل</span>
+                </td>
+                <td class="pdf-cell"><span class="val-badge red-tag">فایل <b>pdf.</b></span></td>
+                <td class="presentation-cell"><span class="val-badge presentation-tag">فایل <b>pptx.</b> <small>(امکان
+                      درخواست فرمت دلخواه دیگر)</small></span></td>
+                <td class="defense-cell"><span class="val-badge defense-tag">فایل <b>pptx.</b> <small>(امکان درخواست
+                      فرمت دلخواه دیگر)</small></span></td>
+              </tr>
+              <tr class="matrix-row">
+                <td class="feature-title-cell">
+                  زمان تحویل و هماهنگی
+                  <span class="hint">برنامه‌ریزی انجام کار بر اساس شرایط هر پروژه</span>
+                </td>
+                <td class="pdf-cell"><span class="val-badge red-tag">بررسی و هماهنگی بر اساس حجم صفحات</span></td>
+                <td class="presentation-cell"><span class="val-badge presentation-tag">هماهنگی و برنامه‌ریزی
+                    توافقی</span></td>
+                <td class="defense-cell"><span class="val-badge defense-tag">هماهنگی دقیق با موعد دفاع</span></td>
+              </tr>
+              <tr class="matrix-row">
+                <td class="feature-title-cell">
+                  گارانتی ویرایش و بازبینی
+                  <span class="hint">تعهد تیم تا رسیدن به نتیجه مدنظر شما</span>
+                </td>
+                <td class="pdf-cell"><span class="val-badge red-tag">بازبینی و اصلاح پیش از تحویل</span></td>
+                <td class="presentation-cell"><span class="val-badge presentation-tag">ویرایش تا تایید نهایی
+                    پروژه</span></td>
+                <td class="defense-cell"><span class="val-badge defense-tag">اصلاحات تا تایید کامل استاد راهنما</span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Bottom Actions Bar -->
+        <div class="matrix-bottom-bar">
+          <div class="bottom-info">
+            <h4>محاسبه برآورد هزینه برای تعداد اسلاید پروژه شما</h4>
+            <p>مثال: یک دفاع ۲۵ اسلایدی با پلن دفاع، دقیقاً ۲/۵۰۰/۰۰۰ تومان محاسبه می‌گردد. همچنین سفارش‌های PDF پرحجم
+              (بالای ۲۰ اسلاید مانند جزوات آموزشی) شامل تخفیف توافقی هستند.</p>
+          </div>
+          <a href="/contact/" class="bottom-btn">
+            <span>ثبت سفارش و هماهنگی پروژه</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="cards-container" aria-labelledby="benefits-title">
+      <h2 id="benefits-title">چرا اسلایدکرفت را انتخاب کنید؟</h2>
+      <div class="cards-wrap">
+        <div class="cards">
+
+          <article class="card card-1">
+            <img src="{% static 'images/679ba168-e731-4e60-9a25-d19c484c6483.webp' %}"
+              alt="نمونه طراحی پاورپوینت حرفه‌ای: ساخت محتوای اختصاصی و بهینه‌سازی اسلاید برای ارائه تأثیرگذار"
+              class="card-img" width="480" height="720" loading="lazy" decoding="async">
+            <div class="card-content">
+              <h3>محتوای اختصاصی</h3>
+              <p>هر ارائه‌ای منحصر‌به‌فرد است و مطابق با لحن، نیازها و الزامات تحصیلی شما طراحی می‌شود.</p>
+              <a href="/shop/">مشاهده گزینه‌ها →</a>
+            </div>
+          </article>
+
+          <article class="card card-2">
+            <img src="{% static 'images/1b428b08-44c3-4f1b-8de2-bc39fef2bf70.webp' %}"
+              alt="پشتیبانی و اصلاحات نامحدود طراحی پاورپوینت حرفه‌ای: تضمین کیفیت ویرایش اسلاید" class="card-img"
+              width="480" height="720" loading="lazy" decoding="async">
+            <div class="card-content">
+              <h3>پشتیبانی ویژه</h3>
+              <p>دریافت کمک‌ها و اصلاحات مستمر برای اطمینان از رضایت کامل شما از خدمات ما.</p>
+              <a href="/contact/">تماس با ما →</a>
+            </div>
+          </article>
+
+          <article class="card card-3">
+            <img src="{% static 'images/8daa6a56-8dac-4862-a1c0-94170b2d002a.webp' %}"
+              alt="قیمت مناسب و کیفیت بالای طراحی پاورپوینت حرفه‌ای: بهترین هزینه برای خدمات اسلایدسازی سفارشی"
+              class="card-img" width="480" height="720" loading="lazy" decoding="async">
+            <div class="card-content">
+              <h3>کیفیت و قیمت مقرون‌ به‌ صرفه</h3>
+              <p>ارائه‌های حرفه‌ای با کیفیت بالا و قیمت‌های مناسب برای دانشجویان.</p>
+              <a href="/shop/">مشاهده قیمت‌ها →</a>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <section class="services" aria-labelledby="other-services-title">
+      <h2 class="services-title" id="other-services-title">سایر خدمات تخصصی اسلایدکرفت</h2>
+
+      <div class="services-grid">
+        <div class="service-card">
+          <span>
+            <img class="service-icon" src="{% static 'images/pencil.svg' %}" alt="ویراستاری و صفحه‌آرایی مقاله و کتاب"
+              width="48" height="48" loading="lazy" decoding="async">
+          </span>
+          <h3>صفحه‌آرایی مقاله و کتاب</h3>
+          <p>
+            تایپ تخصصی، ویراستاری ادبی و ساختاردهی طبق استانداردهای ژورنال‌های معتبر و همایش‌های علمی.
+          </p>
+        </div>
+
+        <div class="service-card">
+          <span>
+            <img class="service-icon" src="{% static 'images/laptop.svg' %}" alt="خدمات تخصصی آفیس ۳۶۵" width="48" height="48"
+              loading="lazy" decoding="async">
+          </span>
+          <h3>انجام پروژه‌های آفیس ۳۶۵</h3>
+          <p>
+            فرمت‌بندی حرفه‌ای سند در Microsoft Word، اکسل و سایر نرم‌افزارهای مایکروسافت آفیس.
+          </p>
+        </div>
+
+        <div class="service-card">
+          <span>
+            <img class="service-icon" src="{% static 'images/translate.svg' %}" alt="ترجمه تخصصی و زیرنویس ویدیو" width="48"
+              height="48" loading="lazy" decoding="async">
+          </span>
+          <h3>ترجمه و زیرنویس ویدیو</h3>
+          <p>
+            ترجمه دقیق فایل‌های صوتی و تصویری همراه با تولید زیرنویس زمان‌بندی‌شده برای ویدیوهای آموزشی.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap" id="faq" aria-labelledby="faq-title" dir="rtl">
+      <div class="faq-header-center">
+        <span class="faq-badge"><span class="faq-badge-dot"></span> سوالات متداول</span>
+        <h2 class="question" id="faq-title">پاسخ به سوالات متداول</h2>
+        <p class="faq-subtitle">پاسخ شفاف و سریع به مهم‌ترین پرسش‌های شما درباره نحوه سفارش، قیمت و زمان تحویل</p>
+      </div>
+
+      <div class="faq-split-container">
+
+        <div class="faq-nav-list" role="tablist" aria-label="لیست سوالات متداول">
+          <button type="button" class="faq-nav-item active" role="tab" aria-selected="true" data-index="0">
+            <div class="faq-item-row">
+              <span class="faq-item-num">۰۱</span>
+              <span class="q">چرا سفارش پاورپوینت بدهیم؟</span>
+              <span class="faq-item-arrow" aria-hidden="true">
+                <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
+                  stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="15 18 9 12 15 6"></polyline>
+                </svg>
+              </span>
+            </div>
+            <div class="faq-inline-answer">پاورپوینت حرفه‌ای باعث انتقال واضح‌تر مفاهیم، افزایش تمرکز مخاطب و ارتقای
+              کیفیت ارائه در دانشگاه و جلسات می‌شود. با یک ساختار استاندارد و طراحی چشم‌نواز، شانس موفقیت ارائه شما چند
+              برابر خواهد شد.</div>
+          </button>
+
+          <button type="button" class="faq-nav-item" role="tab" aria-selected="false" data-index="1">
+            <div class="faq-item-row">
+              <span class="faq-item-num">۰۲</span>
+              <span class="q">قیمت انجام پاورپوینت چگونه محاسبه می‌شود؟</span>
+              <span class="faq-item-arrow" aria-hidden="true">
+                <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
+                  stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="15 18 9 12 15 6"></polyline>
+                </svg>
+              </span>
+            </div>
+            <div class="faq-inline-answer">قیمت نهایی بر اساس تعداد اسلاید، سطح طراحی (اقتصادی، نقره‌ای، VIP)، زبان
+              ارائه و مهلت تحویل محاسبه می‌شود. در صفحه تماس با ما می‌توانید از ماشین حساب آنلاین استفاده کنید.</div>
+          </button>
+
+          <button type="button" class="faq-nav-item" role="tab" aria-selected="false" data-index="2">
+            <div class="faq-item-row">
+              <span class="faq-item-num">۰۳</span>
+              <span class="q">چگونه در انجام سفارش پاورپوینت اعتماد کنیم؟</span>
+              <span class="faq-item-arrow" aria-hidden="true">
+                <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
+                  stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="15 18 9 12 15 6"></polyline>
+                </svg>
+              </span>
+            </div>
+            <div class="faq-inline-answer">اسلایدکرفت بیش از ۵۰۰ نمونه‌کار موفق ثبت‌شده دارد. شما می‌توانید پیش‌نمایش
+              پروژه‌ها را به همراه ویدیو بررسی کرده و قبل از تسویه نهایی، نمونه فایل طراحی شده را تایید فرمایید.</div>
+          </button>
+
+          <button type="button" class="faq-nav-item" role="tab" aria-selected="false" data-index="3">
+            <div class="faq-item-row">
+              <span class="faq-item-num">۰۴</span>
+              <span class="q">سفارش ساختن پاورپوینت چگونه انجام می‌شود؟</span>
+              <span class="faq-item-arrow" aria-hidden="true">
+                <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
+                  stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="15 18 9 12 15 6"></polyline>
+                </svg>
+              </span>
+            </div>
+            <div class="faq-inline-answer">کافیست فایل متنی، مقاله یا سناریوی خود را از طریق فرم سفارش یا تلگرام برای ما
+              ارسال کنید. پس از تعیین جزئیات و تایید شما، طراحی بلافاصله آغاز می‌شود.</div>
+          </button>
+
+          <button type="button" class="faq-nav-item" role="tab" aria-selected="false" data-index="4">
+            <div class="faq-item-row">
+              <span class="faq-item-num">۰۵</span>
+              <span class="q">زمان تحویل چگونه است؟ آیا تحویل فوری دارید؟</span>
+              <span class="faq-item-arrow" aria-hidden="true">
+                <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
+                  stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="15 18 9 12 15 6"></polyline>
+                </svg>
+              </span>
+            </div>
+            <div class="faq-inline-answer">زمان تحویل معمولی بین ۲ الی ۴ روز کاری است. برای پروژه‌های اضطراری و دفاع
+              پایان‌نامه، امکان تحویل فوری زیر ۲۴ ساعت با هماهنگی مستقیم با تیم پشتیبانی میسر است.</div>
+          </button>
+
+          <button type="button" class="faq-nav-item" role="tab" aria-selected="false" data-index="5">
+            <div class="faq-item-row">
+              <span class="faq-item-num">۰۶</span>
+              <span class="q">هزینه سفارش پاورپوینت چقدر است؟</span>
+              <span class="faq-item-arrow" aria-hidden="true">
+                <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
+                  stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="15 18 9 12 15 6"></polyline>
+                </svg>
+              </span>
+            </div>
+            <div class="faq-inline-answer">هزینه پایه برای هر اسلاید از بسته‌های اقتصادی شروع شده و برای بسته‌های VIP
+              دفاع پایان‌نامه و دک شرکتی متناسب با امکانات انتخابی محاسبه می‌شود. تمام قیمت‌ها شفاف در بخش سفارش درج شده
+              است.</div>
+          </button>
+
+          <button type="button" class="faq-nav-item" role="tab" aria-selected="false" data-index="6">
+            <div class="faq-item-row">
+              <span class="faq-item-num">۰۷</span>
+              <span class="q">طراحی توسط طراحان واقعی انجام می‌شود یا هوش مصنوعی؟</span>
+              <span class="faq-item-arrow" aria-hidden="true">
+                <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
+                  stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="15 18 9 12 15 6"></polyline>
+                </svg>
+              </span>
+            </div>
+            <div class="faq-inline-answer">۱۰۰٪ پروژه‌های اسلایدکرفت توسط طراحان و گرافیست‌های ارشد و با تسلط کامل بر
+              اصول ارائه و سناریونویسی انجام می‌شود؛ از قالب‌های تکراری یا هوش مصنوعی غیرقابل‌ویرایش استفاده نمی‌شود.
+            </div>
+          </button>
+        </div>
+
+        <div class="faq-display-card" role="tabpanel" aria-live="polite">
+          <div class="faq-card-top">
+            <span class="faq-topic-tag">
+              <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon
+                  points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2">
+                </polygon>
+              </svg>
+              پاسخ اختصاصی اسلایدکرفت
+            </span>
+            <span class="faq-counter-badge" id="faq-counter-badge">سوال ۱ از ۷</span>
+          </div>
+
+          <div class="faq-answer-body" id="faq-answer-body">
+            <h3 class="faq-active-title" id="faq-active-title">چرا سفارش پاورپوینت بدهیم؟</h3>
+            <p class="faq-active-desc" id="faq-active-desc">پاورپوینت حرفه‌ای باعث انتقال واضح‌تر مفاهیم، افزایش تمرکز
+              مخاطب و ارتقای کیفیت ارائه در دانشگاه و جلسات می‌شود. با یک ساختار استاندارد و طراحی چشم‌نواز، شانس موفقیت
+              ارائه شما چند برابر خواهد شد.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Articles Section -->
+    <section class="articles-section" id="articles" aria-labelledby="articles-title" dir="rtl">
+      <div class="articles-header">
+        <span class="articles-badge"><span class="articles-badge-dot"></span> وبلاگ و آموزش‌ها</span>
+        <h2 class="articles-title" id="articles-title">جدیدترین مقالات و نکات طراحی ارائه</h2>
+        <p class="articles-subtitle">راهنماها و نکات کاربردی برای ساخت اسلایدهای حرفه‌ای، استاندارد و متقاعدکننده</p>
+      </div>
+
+      <div class="articles-grid" id="articles-grid-container">
+        {% for post in posts|slice:":3" %}
+          <article class="article-card" data-id="{{ post.id }}">
+            <div class="article-thumb-wrap">
+              <a href="{% url 'home:post-detail' post.slug %}" aria-label="{{ post.title }}">
+                <img src="{{ post.get_poster_url }}"
+                  alt="{{ post.title }}" class="article-thumb" width="400" height="225"
+                  loading="lazy" decoding="async">
+              </a>
+              <span class="article-category">{{ post.get_category_display }}</span>
+            </div>
+            <div class="article-body">
+              <div class="article-meta">
+                <span class="article-date">
+                  <svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor"
+                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                    <line x1="16" y1="2" x2="16" y2="6"></line>
+                    <line x1="8" y1="2" x2="8" y2="6"></line>
+                    <line x1="3" y1="10" x2="21" y2="10"></line>
+                  </svg>
+                  {{ post.created_at|date:"Y/m/d" }}
+                </span>
+                <span class="article-read-time">
+                  <svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor"
+                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <polyline points="12 6 12 12 16 14"></polyline>
+                  </svg>
+                  {{ post.view_count }} بازدید
+                </span>
+              </div>
+              <h3 class="article-heading">
+                <a href="{% url 'home:post-detail' post.slug %}">{{ post.title }}</a>
+              </h3>
+              <p class="article-excerpt">
+                {{ post.description|default:post.body|truncatechars:140 }}
+              </p>
+              <div class="article-footer">
+                <a href="{% url 'home:post-detail' post.slug %}" class="article-btn">
+                  <span>مطالعه مقاله کامل</span>
+                  <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+                    stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="15 18 9 12 15 6"></polyline>
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </article>
+        {% empty %}
+          <p style="color:#64748b;">هنوز مقاله‌ای منتشر نشده است.</p>
+        {% endfor %}
+      </div>
+    </section>
+  </main>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/home.js' %}" defer></script>
+{% endblock %}

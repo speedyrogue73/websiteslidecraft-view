@@ -1,0 +1,60 @@
+{% load static %}
+<header class="site-header" role="banner">
+  <div class="header-inner">
+
+    <div class="header-left">
+      <a class="brand" href="/" aria-label="صفحه اصلی">
+        <img class="brand-logo" src="{% static 'images/logo-slidecraft.webp' %}"
+          alt="لوگوی اسلایدکرفت (SlideCraft): مرکز تخصصی طراحی پاورپوینت حرفه‌ای" width="38" height="38">
+        <span class="brand-text">اسلایدکرفت</span>
+      </a>
+
+      <span class="header-divider" aria-hidden="true"></span>
+
+      <div class="header-auth" aria-label="حساب کاربری">
+        {% if request.user.is_authenticated %}
+          <span class="auth-user-pill">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+            {{ request.user.username }}
+          </span>
+          <a class="auth-logout-btn" href="{% url 'accounts:user_logout' %}">خروج</a>
+        {% else %}
+          <a class="auth-nav-link {% if request.path == '/accounts/login/' %}active{% endif %}" href="{% url 'accounts:user_login' %}">ورود</a>
+          <a class="auth-nav-btn {% if request.path == '/accounts/register/' %}active{% endif %}" href="{% url 'accounts:user_register' %}">ثبت‌نام</a>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="header-right">
+      <button class="nav-toggle" type="button" aria-label="باز کردن منو" aria-controls="primary-nav"
+        aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="nav" id="primary-nav" aria-label="منوی اصلی سایت">
+        <a class="nav-link {% if request.path == '/' %}active{% endif %}" href="/">صفحه اصلی</a>
+        <a class="nav-link {% if request.path == '/portfolio/' %}active{% endif %}" href="/portfolio/">نمونه کار</a>
+        <a class="nav-link {% if request.path == '/shop/' %}active{% endif %}" href="/shop/">فروشگاه</a>
+        <a class="nav-link {% if request.path == '/about/' %}active{% endif %}" href="/about/">درباره ما</a>
+        <a class="nav-link {% if request.path == '/contact/' %}active{% endif %}" href="/contact/">تماس با ما</a>
+        {% if request.user.is_authenticated and request.user.is_staff %}
+          <a class="nav-link {% if request.path == '/create-post/' %}active{% endif %}" href="{% url 'home:create-post' %}">ایجاد پست</a>
+        {% endif %}
+        <a class="nav-cta" href="/contact/">ثبت سفارش</a>
+
+        <div class="mobile-auth-row">
+          {% if request.user.is_authenticated %}
+            <span class="auth-user-pill">{{ request.user.username }}</span>
+            <a class="auth-logout-btn" href="{% url 'accounts:user_logout' %}">خروج</a>
+          {% else %}
+            <a class="auth-nav-link {% if request.path == '/accounts/login/' %}active{% endif %}" href="{% url 'accounts:user_login' %}">ورود</a>
+            <a class="auth-nav-btn {% if request.path == '/accounts/register/' %}active{% endif %}" href="{% url 'accounts:user_register' %}">ثبت‌نام</a>
+          {% endif %}
+        </div>
+      </nav>
+    </div>
+  </div>
+</header>

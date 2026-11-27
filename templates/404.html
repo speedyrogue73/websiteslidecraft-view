@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}صفحه پیدا نشد (۴۰۴) | اسلایدکرفت{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/404.css' %}">
+{% endblock %}
+
+{% block content %}
+<main id="main-content" role="main">
+  <section class="error-404-section" aria-labelledby="error-404-heading">
+    <div class="error-404-card">
+      <svg class="error-404-illustration" viewBox="0 0 180 140" fill="none" aria-hidden="true">
+        <rect x="20" y="22" width="140" height="92" rx="14" fill="#FFF7F5" stroke="#D24726" stroke-width="2.5"/>
+        <rect x="36" y="40" width="60" height="10" rx="5" fill="#FDBA74"/>
+        <rect x="36" y="58" width="90" height="8" rx="4" fill="#E2E8F0"/>
+        <rect x="36" y="74" width="70" height="8" rx="4" fill="#E2E8F0"/>
+        <circle cx="132" cy="94" r="24" fill="#D24726"/>
+        <path d="M124 86L140 102M140 86L124 102" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round"/>
+      </svg>
+
+      <div class="error-404-code">404</div>
+      <h1 class="error-404-title" id="error-404-heading">صفحه‌ای که دنبال آن بودید پیدا نشد!</h1>
+      <p class="error-404-desc">
+        ممکن است آدرس صفحه تغییر کرده باشد یا به اشتباه وارد شده باشد. می‌توانید به صفحه اصلی برگردید یا قالب‌های آماده اسلایدکرفت را ببینید.
+      </p>
+
+      <div class="error-404-actions">
+        <a href="{% url 'home:home' %}" class="error-404-btn-primary">بازگشت به صفحه اصلی</a>
+        <a href="{% url 'home:shop' %}" class="error-404-btn-secondary">مشاهده فروشگاه قالب‌ها</a>
+        <a href="{% url 'home:portfolio' %}" class="error-404-btn-secondary">نمونه کارها</a>
+      </div>
+    </div>
+  </section>
+</main>
+{% endblock %}

@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}ورود به حساب کاربری | اسلایدکرفت{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/accounts.css' %}">
+{% endblock %}
+
+{% block content %}
+<main id="main-content" role="main">
+  <section class="auth-section">
+    <div class="auth-card">
+      <div class="auth-header">
+        <span class="auth-badge">حساب کاربری اسلایدکرفت</span>
+        <h1>ورود به سایت</h1>
+        <p>برای مدیریت دیدگاه‌ها، سفارش‌ها یا ارسال پست وارد شوید</p>
+      </div>
+
+      <form method="post" class="auth-form">
+        {% csrf_token %}
+        {% if form.errors %}
+          <div class="auth-errors">{{ form.errors }}</div>
+        {% endif %}
+
+        <div class="auth-field">
+          <label for="{{ form.username.id_for_label }}">{{ form.username.label }}</label>
+          {{ form.username }}
+        </div>
+
+        <div class="auth-field">
+          <label for="{{ form.password.id_for_label }}">{{ form.password.label }}</label>
+          {{ form.password }}
+        </div>
+
+        <button type="submit" class="auth-submit-btn">ورود</button>
+      </form>
+
+      <div class="auth-footer-link">
+        حساب کاربری ندارید؟
+        <a href="{% url 'accounts:user_register' %}">ثبت‌نام کنید</a>
+      </div>
+    </div>
+  </section>
+</main>
+{% endblock %}

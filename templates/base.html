@@ -1,0 +1,49 @@
+{% load static %}
+<!doctype html>
+<html lang="fa" dir="rtl">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="X-Content-Type-Options" content="nosniff">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>{% block title %}طراحی پاورپوینت حرفه‌ای و اختصاصی | اسلایدکرفت{% endblock %}</title>
+
+  <meta name="author" content="اسلایدکرفت | SlideCraft Studio">
+  <meta name="theme-color" content="#D24726">
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+
+  <link rel="stylesheet" href="{% static 'css/global.css' %}">
+  {% block extra_css %}{% endblock %}
+
+  <link rel="icon" type="image/x-icon" href="{% static 'favicon.ico' %}">
+  <link rel="icon" type="image/png" href="{% static 'images/logo-slidecraft.png' %}">
+  <link rel="apple-touch-icon" href="{% static 'images/icon-192.png' %}">
+  <link rel="manifest" href="{% static 'site.webmanifest' %}">
+
+  {% block extra_head %}{% endblock %}
+</head>
+
+<body>
+  {% include 'inc/navbar.html' %}
+
+  {% if messages %}
+    <div class="django-messages" role="status" aria-live="polite">
+      {% for message in messages %}
+        <div class="alert alert-{{ message.tags|default:'info' }}">
+          <span class="alert-text">{{ message }}</span>
+          <button type="button" class="alert-close" aria-label="بستن پیام">&times;</button>
+        </div>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  {% block content %}{% endblock %}
+
+  {% include 'inc/footer.html' %}
+
+  <script src="{% static 'js/global.js' %}" defer></script>
+  {% block extra_js %}{% endblock %}
+</body>
+
+</html>

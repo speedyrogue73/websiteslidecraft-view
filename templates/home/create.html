@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}ایجاد پست جدید | اسلایدکرفت{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/bootstrap.rtl.min.css' %}">
+{% endblock %}
+
+{% block content %}
+<main id="main-content" role="main" class="container my-5" style="max-width: 760px;">
+  <div class="card rounded-4 shadow-sm p-4">
+    <h1 class="h4 fw-bold mb-4">ایجاد پست جدید</h1>
+    <form method="post" enctype="multipart/form-data">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button type="submit" class="btn btn-danger w-100 py-2 fw-bold">انتشار پست</button>
+    </form>
+  </div>
+</main>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/bootstrap.bundle.min.js' %}" defer></script>
+{% endblock %}

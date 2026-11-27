@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}ثبت‌نام در اسلایدکرفت | اسلایدکرفت{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/accounts.css' %}">
+{% endblock %}
+
+{% block content %}
+<main id="main-content" role="main">
+  <section class="auth-section">
+    <div class="auth-card">
+      <div class="auth-header">
+        <span class="auth-badge">عضویت در اسلایدکرفت</span>
+        <h1>ساخت حساب کاربری</h1>
+        <p>مشخصات خود را وارد کنید تا حساب شما ساخته شود</p>
+      </div>
+
+      <form method="post" class="auth-form">
+        {% csrf_token %}
+        {% if form.errors %}
+          <div class="auth-errors">{{ form.errors }}</div>
+        {% endif %}
+
+        <div class="auth-field-row">
+          <div class="auth-field">
+            <label for="{{ form.first_name.id_for_label }}">{{ form.first_name.label }}</label>
+            {{ form.first_name }}
+          </div>
+          <div class="auth-field">
+            <label for="{{ form.last_name.id_for_label }}">{{ form.last_name.label }}</label>
+            {{ form.last_name }}
+          </div>
+        </div>
+
+        <div class="auth-field">
+          <label for="{{ form.username.id_for_label }}">{{ form.username.label }}</label>
+          {{ form.username }}
+        </div>
+
+        <div class="auth-field">
+          <label for="{{ form.email.id_for_label }}">{{ form.email.label }}</label>
+          {{ form.email }}
+        </div>
+
+        <div class="auth-field">
+          <label for="{{ form.password1.id_for_label }}">{{ form.password1.label }}</label>
+          {{ form.password1 }}
+        </div>
+
+        <div class="auth-field">
+          <label for="{{ form.password2.id_for_label }}">{{ form.password2.label }}</label>
+          {{ form.password2 }}
+        </div>
+
+        <button type="submit" class="auth-submit-btn">ثبت‌نام</button>
+      </form>
+
+      <div class="auth-footer-link">
+        قبلاً ثبت‌نام کرده‌اید؟
+        <a href="{% url 'accounts:user_login' %}">وارد شوید</a>
+      </div>
+    </div>
+  </section>
+</main>
+{% endblock %}

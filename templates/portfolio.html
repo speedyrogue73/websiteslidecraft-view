@@ -1,0 +1,565 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}نمونه کارهای طراحی پاورپوینت حرفه‌ای و شرکتی | اسلایدکرفت{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/portfolio.css' %}">
+<link rel="stylesheet" href="{% static 'css/swiper-bundle.min.css' %}" />
+{% endblock %}
+
+{% block content %}
+<main id="main-content" role="main" class="portfolio-premium">
+
+    <section class="hero-swiper-section" data-animate aria-labelledby="portfolio-page-title">
+      <div class="portfolio-hero-header">
+        <h1 id="portfolio-page-title">نمونه کارهای طراحی پاورپوینت حرفه‌ای</h1>
+        <p>مجموعه ارائه‌های برگزیده، پروژه‌های دفاع پایان‌نامه، پچ‌دک‌های شرکتی و اسلایدهای سمینار طراحی شده توسط
+          اسلایدکرفت</p>
+      </div>
+      <div class="swiper mySwiper">
+                <div class="swiper-wrapper">
+          <div class="swiper-slide">
+            <img src="{% static 'images/portfolio-cover1.webp' %}" fetchpriority="high"
+              alt="نمونه کار طراحی اسلاید اصلی پاورپوینت حرفه‌ای" width="1000" height="558" loading="eager"
+              decoding="async">
+            <div class="slide-content">
+              <span class="slide-badge">استاندارد بین‌المللی طراحی اسلاید</span>
+              <h2>اسلایدهایی که مخاطب را قانع می‌کنند</h2>
+              <p>طراحی اختصاصی پرزنتیشن‌های تجاری، استارتاپی و سازمانی با ساختار سناریومحور</p>
+              <a href="#pricing" class="slide-cta">بررسی تعرفه پلن‌ها</a>
+            </div>
+          </div>
+          <div class="swiper-slide">
+            <img src="{% static 'images/portfolio-cover2.webp' %}"
+              alt="طراحی پاورپوینت دفاع پایان‌نامه و ارائه‌های دانشگاهی" width="1000" height="558" loading="lazy"
+              decoding="async">
+            <div class="slide-content">
+              <span class="slide-badge">ویژه دفاع ارشد و دکتری</span>
+              <h2>دفاع پایان‌نامه با اعتمادبه‌نفس کامل</h2>
+              <p>چیدمان علمی فصول، نمودارهای دقیق آماری و زوم‌های کنترل‌شده متناسب با نظر داوران</p>
+              <a href="/contact/?style=Professional" class="slide-cta">سفارش پاورپوینت دفاع</a>
+            </div>
+          </div>
+          <div class="swiper-slide">
+            <img src="{% static 'images/portfolio-cover3.webp' %}"
+              alt="طراحی اسلایدهای بیزنس و پچ‌دک تجاری" width="1000" height="558" loading="lazy" decoding="async">
+            <div class="slide-content">
+              <span class="slide-badge">پچ‌دک و ارائه سرمایه‌گذار</span>
+              <h2>تبدیل داده‌های پیچیده به داستان بصری</h2>
+              <p>طراحی اینفوگرافیک، جداول مقایسه‌ای و موشن‌های حرفه‌ای برای جلسات مهم</p>
+              <a href="#showcase-videos-wrapper" class="slide-cta">مشاهده ویدیوهای نمونه</a>
+            </div>
+          </div>
+        </div>
+        <div class="swiper-button-next hero-swiper-next" aria-label="اسلاید بعدی"></div>
+        <div class="swiper-button-prev hero-swiper-prev" aria-label="اسلاید قبلی"></div>
+        <div class="swiper-pagination"></div>
+      </div>
+    </section>
+
+    <!-- Showcase Video Blocks -->
+    <div id="showcase-videos-wrapper">
+      <section class="premium-block" data-animate>
+        <div class="text-side">
+          <h2>طراحی ارائه بیزنسی فوق‌حرفه‌ای</h2>
+          <p>طراحی سطح استودیو با تم اختصاصی و جریان بصری کامل برای سمینارها و جلسات حساس شرکتی.</p>
+        </div>
+        <div class="video-side neon-border">
+          <video src="{% static 'videos/مدارت' %} PLD Final - Copy.mp4" poster="{% static 'images/video-poster-1.webp' %}" controls preload="metadata"></video>
+        </div>
+      </section>
+
+      <section class="premium-block reverse" data-animate>
+        <div class="text-side">
+          <h2>دفاع پایان‌نامه با کیفیت بین‌المللی</h2>
+          <p>مینیمال، علمی، ساختارمند و با وضوح بالای مفاهیم، نمودارها و جداول تخصصی.</p>
+        </div>
+        <div class="video-side neon-border">
+          <video src="{% static 'videos/مدارت' %} PLD Final - Copy.mp4" poster="{% static 'images/video-poster-2.webp' %}" controls preload="metadata"></video>
+        </div>
+      </section>
+
+      <section class="premium-block" data-animate>
+        <div class="text-side">
+          <h2>پاورپوینت آموزشی و کارگاهی</h2>
+          <p>طراحی پرانرژی و جذاب ویژه اساتید، مدرسین دوره‌های آنلاین و وبینارهای تخصصی.</p>
+        </div>
+        <div class="video-side neon-border">
+          <video src="{% static 'videos/مدارت' %} PLD Final - Copy.mp4" poster="{% static 'images/video-poster-3.webp' %}" controls preload="metadata"></video>
+        </div>
+      </section>
+    </div>
+
+    <!-- 3D Swiper Carousel Section -->
+    <section class="premium-3d-section">
+      <div class="swiper swiper-3d-premium">
+        <div class="swiper-wrapper" id="portfolio-3d-wrapper">
+          <div class="swiper-slide">
+            <img loading="lazy" src="{% static 'images/679ba168-e731-4e60-9a25-d19c484c6483.webp' %}"
+              alt="طراحی پایان‌نامه ارشد">
+            <div class="slide-overlay">
+              <h3>طراحی پایان‌نامه ارشد</h3>
+            </div>
+          </div>
+          <div class="swiper-slide">
+            <img loading="lazy" src="{% static 'images/portfolio-cover2.webp' %}" alt="ارائه بیزنسی و شرکتی">
+            <div class="slide-overlay">
+              <h3>ارائه بیزنسی و شرکتی</h3>
+            </div>
+          </div>
+          <div class="swiper-slide">
+            <img loading="lazy" src="{% static 'images/portfolio-cover3.webp' %}" alt="پاورپوینت کارگاه آموزشی">
+            <div class="slide-overlay">
+              <h3>پاورپوینت کارگاه آموزشی</h3>
+            </div>
+          </div>
+          <div class="swiper-slide">
+            <img loading="lazy" src="{% static 'images/slogan.webp' %}" alt="پچ‌دک استارتاپ و سرمایه‌گذاری">
+            <div class="slide-overlay">
+              <h3>پچ‌دک استارتاپ و سرمایه‌گذاری</h3>
+            </div>
+          </div>
+          <div class="swiper-slide">
+            <img loading="lazy" src="{% static 'images/679ba168-e731-4e60-9a25-d19c484c6483.webp' %}"
+              alt="طراحی اینفوگرافیک تخصصی">
+            <div class="slide-overlay">
+              <h3>طراحی اینفوگرافیک تخصصی</h3>
+            </div>
+          </div>
+          <div class="swiper-slide">
+            <img loading="lazy" src="{% static 'images/portfolio-cover2.webp' %}" alt="ارائه سمینار دکتری">
+            <div class="slide-overlay">
+              <h3>ارائه سمینار دکتری</h3>
+            </div>
+          </div>
+        </div>
+        <div class="swiper-button-next premium-next" aria-label="پروژه بعدی"></div>
+        <div class="swiper-button-prev premium-prev" aria-label="پروژه قبلی"></div>
+      </div>
+    </section>
+
+    <section class="pricing-section" aria-labelledby="pricing-title" id="pricing">
+      <div class="pricing-container">
+
+        <div class="pricing-header-wrap">
+          <span class="pricing-subtag">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9" y1="21" x2="9" y2="9"></line></svg>
+            تعرفه شفاف و مقایسه امکانات
+          </span>
+          <h2 id="pricing-title">مقایسه تخصصی گزینه‌ها و امکانات طراحی پاورپوینت</h2>
+          <p>
+            تمام جزئیات شفاف است؛ تفاوت دقیق ۳ پلن را بر اساس نوع فایل، ساختار علمی و انیمیشن‌ها بررسی کنید:
+          </p>
+        </div>
+
+        <div class="matrix-wrapper">
+          <table class="matrix-table" aria-label="جدول مقایسه امکانات پکیج‌های طراحی پاورپوینت">
+            <thead>
+              <tr>
+                <th class="col-feature">
+                  <div class="col-feature-title">سطح و قابلیت‌ها</div>
+                  <p class="col-feature-sub">بررسی امکانات هر پکیج بر اساس نوع ارائه</p>
+                </th>
+
+                <!-- TIER 1: پی دی اف (قرمز) -->
+                <th class="col-tier theme-red pdf-col">
+                  <div class="tier-head-card">
+                    <span class="tier-tag">ساده و کلاسی</span>
+                    <h3>پی دی اف (PDF)</h3>
+                    <div class="tier-price" data-price-slash="pdf">۷۰/۰۰۰</div>
+                    <div class="tier-unit">تومان / هر اسلاید</div>
+                    <a href="/contact/?style=pdf" class="matrix-btn">انتخاب پلن PDF</a>
+                    <span class="tier-bulk-note">تخفیف ویژه سفارش‌های بالای ۲۰ اسلاید در گفتگو</span>
+                  </div>
+                </th>
+
+                <!-- TIER 2: پرزنتیشن (در مرکز - پیشنهاد ویژه) -->
+                <th class="col-tier presentation-featured">
+                  <span class="featured-col-pill">پیشنهاد ویژه</span>
+                  <div class="tier-head-card">
+                    <span class="tier-tag">سازمانی و تجاری</span>
+                    <h3>پرزنتیشن</h3>
+                    <div class="tier-price" data-price-slash="presentation">۱۵۰/۰۰۰</div>
+                    <div class="tier-unit">تومان / هر اسلاید</div>
+                    <a href="/contact/?style=Modern" class="matrix-btn">انتخاب پلن پرزنتیشن</a>
+                  </div>
+                </th>
+
+                <!-- TIER 3: دفاع پایان‌نامه (سبز زمردی) -->
+                <th class="col-tier theme-defense defense-col">
+                  <div class="tier-head-card">
+                    <span class="tier-tag">ویژه ارشد و دکتری</span>
+                    <h3>دفاع پایان‌نامه</h3>
+                    <div class="tier-price" data-price-slash="defense">۱۰۰/۰۰۰</div>
+                    <div class="tier-unit">تومان / هر اسلاید</div>
+                    <a href="/contact/?style=Professional" class="matrix-btn">انتخاب پلن دفاع</a>
+                  </div>
+                </th>
+              </tr>
+            </thead>
+
+            <tbody>
+              <!-- CATEGORY 1: ساختار و هویت بصری -->
+              <tr class="matrix-cat-row">
+                <td colspan="4">۱. ساختار، چینش و رنگ‌بندی</td>
+              </tr>
+              <tr class="matrix-row">
+                <td class="feature-title-cell">
+                  ساختار و دسته‌بندی متن‌ها
+                  <span class="hint">تبدیل متن‌های خام به چیدمان خوانا و استاندارد</span>
+                </td>
+                <td class="pdf-cell"><span class="val-badge red-tag">خلاصه‌سازی و چیدمان ایستا</span></td>
+                <td class="presentation-cell"><span class="val-badge presentation-tag">ساختاربندی سناریومحور</span></td>
+                <td class="defense-cell"><span class="val-badge defense-tag">ساختار استاندارد فصول داوری</span></td>
+              </tr>
+              <tr class="matrix-row">
+                <td class="feature-title-cell">
+                  فهرست و نقشه راه (Agenda)
+                  <span class="hint">نشان‌دادن روند و سرفصل‌های مباحث</span>
+                </td>
+                <td class="pdf-cell"><span class="val-badge red-tag">فهرست شماره‌گذاری‌شده مدون</span></td>
+                <td class="presentation-cell"><span class="val-badge presentation-tag">نقشه راه و روند پویا</span></td>
+                <td class="defense-cell"><span class="val-badge defense-tag">سرفصل فصول با نوار پیشرفت</span></td>
+              </tr>
+              <tr class="matrix-row">
+                <td class="feature-title-cell">
+                  انتخاب پالت رنگ
+                  <span class="hint">تنظیم هارمونی رنگ اسلایدها</span>
+                </td>
+                <td class="pdf-cell"><span class="val-badge red-tag">انتخاب کارفرما یا متناسب با موضوع</span></td>
+                <td class="presentation-cell"><span class="val-badge presentation-tag">انتخاب کارفرما یا متناسب با موضوع</span></td>
+                <td class="defense-cell"><span class="val-badge defense-tag">انتخاب کارفرما یا متناسب با رشته</span></td>
+              </tr>
+
+              <!-- CATEGORY 2: نمودارها و المان‌های گرافیکی -->
+              <tr class="matrix-cat-row">
+                <td colspan="4">۲. نمودارها، جداول و المان‌های گرافیکی</td>
+              </tr>
+              <tr class="matrix-row">
+                <td class="feature-title-cell">
+                  رسم نمودارها و جداول آماری
+                  <span class="hint">طراحی چارت‌ها و جداول بر اساس داده‌های پروژه</span>
+                </td>
+                <td class="pdf-cell"><span class="val-badge red-tag">طراحی جداول و رسم انواع نمودار</span></td>
+                <td class="presentation-cell"><span class="val-badge presentation-tag">طراحی جداول و رسم انواع نمودار</span></td>
+                <td class="defense-cell"><span class="val-badge defense-tag">طراحی جداول و رسم انواع نمودار</span></td>
+              </tr>
+              <tr class="matrix-row">
+                <td class="feature-title-cell">
+                  المان‌ها و اشکال گرافیکی (Objects)
+                  <span class="hint">استفاده از آبجکت‌ها، اشکال و آیکون‌ها</span>
+                </td>
+                <td class="pdf-cell"><span class="val-badge red-tag">آبجکت‌ها و اشکال استاندارد ایستا</span></td>
+                <td class="presentation-cell"><span class="val-badge presentation-tag">ترکیب آبجکت‌ها و المان‌های بصری</span></td>
+                <td class="defense-cell"><span class="val-badge defense-tag">آبجکت‌های فلوچارتی و دیاگرام‌های علمی</span></td>
+              </tr>
+
+              <!-- CATEGORY 3: انیمیشن، زوم و پویایی اسلایدها -->
+              <tr class="matrix-cat-row">
+                <td colspan="4">۳. انیمیشن‌ها، زوم و افکت‌های حرکتی</td>
+              </tr>
+              <tr class="matrix-row">
+                <td class="feature-title-cell">
+                  افکت بولت‌پوینت‌ها و متن
+                  <span class="hint">نحوه نمایش نکات کلیدی و متون</span>
+                </td>
+                <td class="pdf-cell"><span class="val-badge no">ندارد (متن و گرافیک ایستا بدون حرکت)</span></td>
+                <td class="presentation-cell"><span class="val-badge presentation-tag">افکت‌های گرافیکی بولت‌پوینت‌ها</span></td>
+                <td class="defense-cell"><span class="val-badge defense-tag">بولت‌پوینت‌های گام‌به‌گام آکادمیک</span></td>
+              </tr>
+              <tr class="matrix-row">
+                <td class="feature-title-cell">
+                  افکت‌های زوم و تمرکز دید
+                  <span class="hint">هدایت مخاطب به جزئیات و زیرمباحث</span>
+                </td>
+                <td class="pdf-cell"><span class="val-badge no">ندارد (صفحات ثابت بدون افکت حرکتی)</span></td>
+                <td class="presentation-cell"><span class="val-badge presentation-tag">افکت‌های زوم و پرش‌های تصویری پویا</span></td>
+                <td class="defense-cell"><span class="val-badge defense-tag">زوم‌های پله‌ای روی ساب‌پلات‌ها و فصول</span></td>
+              </tr>
+              <tr class="matrix-row">
+                <td class="feature-title-cell">
+                  موشن، انیمیشن‌ها و ترانزیشن
+                  <span class="hint">افکت‌های جابجایی عناصر و ورود به اسلایدها</span>
+                </td>
+                <td class="pdf-cell"><span class="val-badge no">ندارد (فرمت PDF ایستا است)</span></td>
+                <td class="presentation-cell"><span class="val-badge presentation-tag">انیمیشن‌های کامل عناصر و ترانزیشن</span></td>
+                <td class="defense-cell"><span class="val-badge defense-tag">انیمیشن‌های رسمی و کنترل‌شده</span></td>
+              </tr>
+
+              <!-- CATEGORY 4: خروجی، زمان‌بندی و گارانتی -->
+              <tr class="matrix-cat-row">
+                <td colspan="4">۴. خروجی فایل‌ها، هماهنگی و گارانتی اصلاح</td>
+              </tr>
+              <tr class="matrix-row">
+                <td class="feature-title-cell">
+                  فرمت فایل تحویلی نهایی
+                  <span class="hint">نوع فایل نهایی قابل تحویل</span>
+                </td>
+                <td class="pdf-cell"><span class="val-badge red-tag">فایل <b>pdf.</b></span></td>
+                <td class="presentation-cell"><span class="val-badge presentation-tag">فایل <b>pptx.</b> <small>(امکان درخواست فرمت دلخواه دیگر)</small></span></td>
+                <td class="defense-cell"><span class="val-badge defense-tag">فایل <b>pptx.</b> <small>(امکان درخواست فرمت دلخواه دیگر)</small></span></td>
+              </tr>
+              <tr class="matrix-row">
+                <td class="feature-title-cell">
+                  زمان تحویل و هماهنگی
+                  <span class="hint">برنامه‌ریزی انجام کار بر اساس شرایط هر پروژه</span>
+                </td>
+                <td class="pdf-cell"><span class="val-badge red-tag">بررسی و هماهنگی بر اساس حجم صفحات</span></td>
+                <td class="presentation-cell"><span class="val-badge presentation-tag">هماهنگی و برنامه‌ریزی توافقی</span></td>
+                <td class="defense-cell"><span class="val-badge defense-tag">هماهنگی دقیق با موعد دفاع</span></td>
+              </tr>
+              <tr class="matrix-row">
+                <td class="feature-title-cell">
+                  گارانتی ویرایش و بازبینی
+                  <span class="hint">تعهد تیم تا رسیدن به نتیجه مدنظر شما</span>
+                </td>
+                <td class="pdf-cell"><span class="val-badge red-tag">بازبینی و اصلاح پیش از تحویل</span></td>
+                <td class="presentation-cell"><span class="val-badge presentation-tag">ویرایش تا تایید نهایی پروژه</span></td>
+                <td class="defense-cell"><span class="val-badge defense-tag">اصلاحات تا تایید کامل استاد راهنما</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Bottom Actions Bar -->
+        <div class="matrix-bottom-bar">
+          <div class="bottom-info">
+            <h4>محاسبه برآورد هزینه برای تعداد اسلاید پروژه شما</h4>
+            <p>مثال: یک دفاع ۲۵ اسلایدی با پلن دفاع، دقیقاً ۲/۵۰۰/۰۰۰ تومان محاسبه می‌گردد. همچنین سفارش‌های PDF پرحجم (بالای ۲۰ اسلاید مانند جزوات آموزشی) شامل تخفیف توافقی هستند.</p>
+          </div>
+          <a href="/contact/" class="bottom-btn">
+            <span>ثبت سفارش و هماهنگی پروژه</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"></polyline></svg>
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="order-timeline-section" aria-labelledby="process-title" dir="rtl">
+      <div class="process-container">
+        <div class="process-header">
+          <h2 id="process-title">مسیر سفارش پاورپوینت شما</h2>
+          <p>در زیر می‌توانید یک مرور کلی از نحوه ثبت سفارش پروژه خود مشاهده کنید. جهت دریافت قیمت قطعی حتما با
+            کارشناسان تیم ما تماس بگیرید.</p>
+        </div>
+
+        <div class="timeline-wrapper">
+
+          <div class="timeline-step unlocked">
+            <div class="energy-line"></div>
+            <div class="timeline-indicator">
+              <div class="pulse-ring"></div>
+              <span class="step-number">۱</span>
+            </div>
+            <div class="timeline-content">
+              <div class="content-header">
+                <h3 class="step-title">تماس با کارشناس</h3>
+                <span class="step-badge">15% پیشرفت</span>
+              </div>
+              <p class="step-desc">دریافت مشاوره کاملاً رایگان برای شروع مسیر.</p>
+            </div>
+          </div>
+
+          <div class="timeline-step">
+            <div class="energy-line"></div>
+            <div class="timeline-indicator">
+              <div class="pulse-ring"></div>
+              <span class="step-number">۲</span>
+            </div>
+            <div class="timeline-content">
+              <div class="content-header">
+                <h3 class="step-title">درخواست و ثبت پروژه</h3>
+                <span class="step-badge">25% پیشرفت</span>
+              </div>
+              <p class="step-desc">ارائه توضیحات کامل پروژه و رسیدن به توافق نهایی.</p>
+            </div>
+          </div>
+
+          <div class="timeline-step">
+            <div class="energy-line"></div>
+            <div class="timeline-indicator">
+              <div class="pulse-ring"></div>
+              <span class="step-number">۳</span>
+            </div>
+            <div class="timeline-content">
+              <div class="content-header">
+                <h3 class="step-title">پرداخت بیعانه</h3>
+                <span class="step-badge">50% پیشرفت</span>
+              </div>
+              <p class="step-desc">برآورد دقیق هزینه و پرداخت بیعانه جهت استارت کار.</p>
+            </div>
+          </div>
+
+          <div class="timeline-step">
+            <div class="energy-line"></div>
+            <div class="timeline-indicator">
+              <div class="pulse-ring"></div>
+              <span class="step-number">۴</span>
+            </div>
+            <div class="timeline-content">
+              <div class="content-header">
+                <h3 class="step-title">آماده شدن فایل و تسویه</h3>
+                <span class="step-badge">90% پیشرفت</span>
+              </div>
+              <p class="step-desc">آماده‌سازی نهایی، تسویه حساب توسط مشتری و دریافت فایل اصلی.</p>
+            </div>
+          </div>
+
+          <div class="timeline-step final-step">
+            <div class="timeline-indicator">
+              <div class="pulse-ring"></div>
+              <i class="step-icon">✔</i>
+            </div>
+            <div class="timeline-content">
+              <div class="content-header">
+                <h3 class="step-title">انجام اصلاحات احتمالی</h3>
+                <span class="step-badge final-badge">100% تکمیل</span>
+              </div>
+              <p class="step-desc">بررسی فایل توسط شما و انجام اصلاحات احتمالی به صورت کاملاً رایگان.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <section class="order-choice-section">
+      <div class="order-choice-container">
+        <div class="choice-header">
+          <h2>مسیر خود را انتخاب کنید</h2>
+          <p>آیا به یک قالب آماده و سریع نیاز دارید یا یک طراحی کاملاً اختصاصی؟</p>
+        </div>
+
+        <div class="choice-cards-wrapper" id="packages-dynamic-wrapper"></div>
+      </div>
+    </section>
+
+    <section class="wrap" id="faq" aria-labelledby="faq-title" dir="rtl">
+      <div class="faq-header-center">
+        <span class="faq-badge"><span class="faq-badge-dot"></span> سوالات متداول</span>
+        <h2 class="question" id="faq-title">پاسخ به سوالات متداول</h2>
+        <p class="faq-subtitle">پاسخ شفاف و سریع به مهم‌ترین پرسش‌های شما درباره نحوه سفارش، قیمت و زمان تحویل</p>
+      </div>
+      <div class="faq-split-container" id="faq-dynamic-container"></div>
+    </section>
+
+    <section class="comments-section">
+      <div class="comments-container">
+
+        <div class="comments-list">
+          <h3>دیدگاه‌های اخیر</h3>
+          {% for comment in comments %}
+            <div class="comment-item" data-id="{{ comment.id }}">
+              <div class="comment-avatar">
+                <img src="https://ui-avatars.com/api/?name={{ comment.name|urlencode }}&background=1e293b&color=0ae0b5&bold=true" alt="{{ comment.name }}">
+              </div>
+              <div class="comment-content">
+                <div class="comment-header-meta">
+                  <h4 class="comment-author-title">
+                    {{ comment.name }}
+                    {% if comment.is_admin %}
+                      <span class="admin-badge"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg> مدیر سایت</span>
+                    {% endif %}
+                  </h4>
+                  <span class="comment-date-badge">{{ comment.created_at|date:"Y/m/d" }}</span>
+                </div>
+                <p class="comment-text-body">{{ comment.body }}</p>
+                <div class="comment-actions">
+                  {% if request.user.is_authenticated %}
+                    <button type="button" class="reply-btn" data-comment-id="{{ comment.id }}">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+                      پاسخ
+                    </button>
+                  {% endif %}
+                  {% if comment.replies.all %}
+                    <button type="button" class="toggle-replies-btn" data-toggle-id="{{ comment.id }}">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                      مشاهده پاسخ‌ها ({{ comment.replies.count }})
+                    </button>
+                  {% endif %}
+                  {% if request.user.is_authenticated and request.user.is_staff %}
+                    <a href="{% url 'comments:remove' comment.id %}" class="reply-btn" style="color:#ef4444;">حذف</a>
+                  {% endif %}
+                </div>
+                {% if request.user.is_authenticated %}
+                  <form method="post" action="{% url 'comments:reply' comment.id %}" class="reply-form-container" id="reply-form-{{ comment.id }}">
+                    {% csrf_token %}
+                    <input type="hidden" name="next" value="{{ request.get_full_path }}">
+                    {{ reply_form.body }}
+                    <button type="submit" class="reply-submit-btn">ثبت پاسخ</button>
+                  </form>
+                {% endif %}
+                {% if comment.replies.all %}
+                  <div class="replies-wrapper" id="replies-wrapper-{{ comment.id }}">
+                    {% for reply in comment.replies.all %}
+                      <div class="comment-item comment-reply-item">
+                        <div class="comment-avatar">
+                          <img src="https://ui-avatars.com/api/?name={{ reply.name|urlencode }}&background=0ae0b5&color=0f172a&bold=true" alt="{{ reply.name }}">
+                        </div>
+                        <div class="comment-content">
+                          <div class="comment-header-meta">
+                            <h4 class="comment-author-title">
+                              {{ reply.name }}
+                              {% if reply.is_admin %}
+                                <span class="admin-badge"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg> مدیر سایت</span>
+                              {% endif %}
+                            </h4>
+                            <span class="comment-date-badge">{{ reply.created_at|date:"Y/m/d" }}</span>
+                          </div>
+                          <p class="comment-text-body">{{ reply.body }}</p>
+                          {% if request.user.is_authenticated and request.user.is_staff %}
+                            <div class="comment-actions">
+                              <a href="{% url 'comments:remove' reply.id %}" class="reply-btn" style="color:#ef4444;">حذف</a>
+                            </div>
+                          {% endif %}
+                        </div>
+                      </div>
+                    {% endfor %}
+                  </div>
+                {% endif %}
+              </div>
+            </div>
+          {% empty %}
+            <p style="color: #64748b; font-size: 0.95rem;">هنوز دیدگاهی ثبت نشده است. اولین نفری باشید که دیدگاه خود را می‌نویسد!</p>
+          {% endfor %}
+        </div>
+
+        <div class="comment-form-wrapper">
+          <h2>دیدگاه خود را بنویسید</h2>
+          {% if request.user.is_authenticated %}
+            <p style="font-size:0.9rem;color:#475569;margin-bottom:14px;">
+              ارسال دیدگاه با حساب کاربری: <strong style="color:#0F172A;">{{ request.user.username }}</strong>
+            </p>
+            <form method="post" action="{% url 'comments:add' 'portfolio' %}" class="comment-form" id="comment-form">
+              {% csrf_token %}
+              <input type="hidden" name="next" value="{{ request.get_full_path }}">
+              {{ form.website_hp }}
+              {{ form.body }}
+              <div class="char-counter-row">
+                <span class="comment-char-counter" id="char-count-badge">۰ / ۵۰۰ کاراکتر</span>
+              </div>
+              <button type="submit" class="submit-btn primary-btn">ثبت دیدگاه</button>
+            </form>
+          {% else %}
+            <div style="padding:20px;border-radius:14px;background:#F8FAFC;border:1px solid #E2E8F0;text-align:center;">
+              <p style="margin:0 0 14px;color:#334155;font-weight:600;">برای ثبت دیدگاه وارد شوید یا اگر حساب کاربری ندارید ثبت‌نام کنید.</p>
+              <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;">
+                <a href="{% url 'accounts:user_login' %}?next={{ request.get_full_path }}" class="submit-btn primary-btn" style="width:auto;padding:10px 24px;text-decoration:none;display:inline-block;">ورود</a>
+                <a href="{% url 'accounts:user_register' %}" class="auth-nav-btn" style="padding:10px 22px;">ثبت‌نام</a>
+              </div>
+            </div>
+          {% endif %}
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/swiper-bundle.min.js' %}"></script>
+<script src="{% static 'js/portfolio.js' %}" defer></script>
+{% endblock %}

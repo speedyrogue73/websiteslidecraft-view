@@ -1,0 +1,506 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}جزئیات قالب آماده پاورپوینت | اسلایدکرفت{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/template-detail.css' %}">
+{% endblock %}
+
+{% block content %}
+<main id="main-content" role="main" class="template-detail-container">
+
+    <nav class="template-breadcrumb" aria-label="مسیر صفحه">
+      <a href="/">صفحه اصلی</a>
+      <span class="sep">/</span>
+      <a href="/shop/">فروشگاه قالب‌ها</a>
+      <span class="sep">/</span>
+      <span id="breadcrumb-title" class="current">جزئیات قالب</span>
+    </nav>
+
+    <div class="single-template-layout">
+
+      <div class="template-gallery-box">
+
+        <div class="gallery-top-toolbar">
+          <div class="palette-pills-wrap">
+            <span class="palette-label">پالت رنگی:</span>
+            <span class="color-dot" style="background: #D24726;" title="PowerPoint Crimson Accent"></span>
+            <span class="color-dot" style="background: #0F172A;" title="Deep Slate"></span>
+            <span class="color-dot" style="background: #10B981;" title="Emerald Accent"></span>
+            <span class="color-dot" style="background: #F59E0B;" title="Amber Gold"></span>
+          </div>
+
+          <div class="gallery-badges">
+            <span class="slide-badge-pill" id="detail-slides-badge">۲۰ اسلاید</span>
+            <span class="ratio-badge-pill">16:9 Full HD</span>
+          </div>
+        </div>
+
+        <div class="main-slide-display">
+          <img id="main-detail-img" src="{% static 'images/679ba168-e731-4e60-9a25-d19c484c6483.webp' %}" alt="پیش‌نمایش اسلاید اصلی قالب پاورپوینت"
+            width="800" height="450" fetchpriority="high"
+            style="cursor: zoom-in;" onclick="triggerSlideLightbox()">
+
+          <button type="button" class="gallery-nav-btn prev-btn" id="slide-arrow-prev" onclick="navigateSlide(-1)"
+            aria-label="اسلاید قبلی">‹</button>
+          <button type="button" class="gallery-nav-btn next-btn" id="slide-arrow-next" onclick="navigateSlide(1)"
+            aria-label="اسلاید بعدی">›</button>
+
+          <div class="slide-counter-badge" id="slide-counter-badge">۱ / ۴</div>
+
+          <button type="button" class="fullscreen-trigger-btn" id="trigger-lightbox-demo"
+            onclick="triggerSlideLightbox()" title="بزرگنمایی و پیش‌نمایش کاملا شفاف">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="15 3 21 3 21 9"></polyline>
+              <polyline points="9 21 3 21 3 15"></polyline>
+              <line x1="21" y1="3" x2="14" y2="10"></line>
+              <line x1="3" y1="21" x2="10" y2="14"></line>
+            </svg>
+            <span>پیش‌نمایش کامل اسلایدها</span>
+          </button>
+        </div>
+
+        <div class="thumbnails-strip-wrapper">
+          <span class="strip-heading">اسلایدهای این قالب:</span>
+          <div class="thumbnails-strip" id="detail-thumbnails-strip">
+            <div class="thumb-item active" data-src="{% static 'images/679ba168-e731-4e60-9a25-d19c484c6483.webp' %}" onclick="window.selectSlideIndex(0)">
+              <img src="{% static 'images/679ba168-e731-4e60-9a25-d19c484c6483.webp' %}" alt="اسلاید ۱" width="160" height="90" loading="lazy">
+              <span class="thumb-num">۱</span>
+            </div>
+            <div class="thumb-item" data-src="{% static 'images/portfolio-cover2.webp' %}" onclick="window.selectSlideIndex(1)">
+              <img src="{% static 'images/portfolio-cover2.webp' %}" alt="اسلاید ۲" width="160" height="90" loading="lazy">
+              <span class="thumb-num">۲</span>
+            </div>
+            <div class="thumb-item" data-src="{% static 'images/portfolio-cover3.webp' %}" onclick="window.selectSlideIndex(2)">
+              <img src="{% static 'images/portfolio-cover3.webp' %}" alt="اسلاید ۳" width="160" height="90" loading="lazy">
+              <span class="thumb-num">۳</span>
+            </div>
+            <div class="thumb-item" data-src="{% static 'images/slogan.webp' %}"
+              onclick="window.selectSlideIndex(3)">
+              <img src="{% static 'images/slogan.webp' %}" alt="اسلاید ۴" width="160" height="90" loading="lazy">
+              <span class="thumb-num">۴</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="template-summary-sidebar">
+
+        <div class="template-header-info">
+          <div class="meta-tags-row">
+            <span class="category-tag-badge" id="detail-category-badge">دانشگاهی و دفاع</span>
+            <span class="rating-badge" id="detail-rating-badge">★ ۴.۹ (۲۴ نظر)</span>
+          </div>
+          <h1 id="detail-title">قالب حرفه‌ای پچ‌دک و ارائه شرکتی</h1>
+          <p id="detail-description">قالب آماده پاورپوینت اختصاصی طراحی شده بر اساس اصول جهانی visual hierarchy، همراه
+            با انیمیشن‌های کاربردی و فایل‌های ۱۰۰٪ قابل ویرایش.</p>
+        </div>
+
+        <div class="detail-price-card">
+          <div class="price-top-row">
+            <span class="discount-pill-tag">۲۰٪ تخفیف ویژه</span>
+            <span class="price-old-val" id="detail-old-price">۱۵۰,۰۰۰ تومان</span>
+          </div>
+          <div class="price-main-row">
+            <span class="price-amount-val" id="detail-price">۱۲۰,۰۰۰</span>
+            <span class="price-currency-unit">تومان</span>
+          </div>
+        </div>
+
+        <div class="rating-overview-card">
+          <div class="rating-score-box">
+            <div class="score-main-inline">
+              <span class="score-val" id="avg-rating-val">۴.۸</span>
+              <span class="score-max">از ۵</span>
+              <div class="stars-row" id="avg-rating-stars" dir="rtl">★★★★★</div>
+            </div>
+            <span class="reviews-count-text" id="total-reviews-count">بر اساس ۳ دیدگاه خریداران</span>
+          </div>
+
+          <div class="rating-bars-box" id="rating-bars-box">
+            <div class="bar-row">
+              <span class="star-label">۵ ستاره</span>
+              <div class="bar-track">
+                <div class="bar-fill" style="width: 67%;"></div>
+              </div>
+              <span class="bar-count">۶۷٪</span>
+            </div>
+            <div class="bar-row">
+              <span class="star-label">۴ ستاره</span>
+              <div class="bar-track">
+                <div class="bar-fill" style="width: 33%;"></div>
+              </div>
+              <span class="bar-count">۳۳٪</span>
+            </div>
+            <div class="bar-row">
+              <span class="star-label">۳ ستاره</span>
+              <div class="bar-track">
+                <div class="bar-fill" style="width: 0%;"></div>
+              </div>
+              <span class="bar-count">۰٪</span>
+            </div>
+            <div class="bar-row">
+              <span class="star-label">۲ ستاره</span>
+              <div class="bar-track">
+                <div class="bar-fill" style="width: 0%;"></div>
+              </div>
+              <span class="bar-count">۰٪</span>
+            </div>
+            <div class="bar-row">
+              <span class="star-label">۱ ستاره</span>
+              <div class="bar-track">
+                <div class="bar-fill" style="width: 0%;"></div>
+              </div>
+              <span class="bar-count">۰٪</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="trust-badges-strip">
+          <div class="trust-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+            </svg>
+            <span>ضمانت کیفیت و ۱۰۰٪ قابل ویرایش</span>
+          </div>
+          <div class="trust-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" y1="15" x2="12" y2="3" />
+            </svg>
+            <span>دانلود و تحویل آنی بلافاصله پس از خرید</span>
+          </div>
+          <div class="trust-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path
+                d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+            </svg>
+            <span>پشتیبانی مستقیم در تلگرام و واتساپ</span>
+          </div>
+        </div>
+
+        <div class="specs-table-card">
+          <div class="specs-title-row">مشخصات اصلی قالب:</div>
+          <div class="specs-compact-grid">
+            <div class="spec-tile">
+              <span class="lbl">تعداد اسلاید:</span>
+              <span class="val" id="spec-slides-count">۲۰ اسلاید</span>
+            </div>
+            <div class="spec-tile">
+              <span class="lbl">نسبت تصویر:</span>
+              <span class="val">16:9 Full HD</span>
+            </div>
+            <div class="spec-tile">
+              <span class="lbl">فرمت اصلی:</span>
+              <span class="val">PPTX / PDF</span>
+            </div>
+            <div class="spec-tile">
+              <span class="lbl">فونت‌ها:</span>
+              <span class="val">Vazirmatn / استاندارد</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="buy-actions">
+          <a href="/contact/" class="btn-primary-buy" id="detail-buy-btn">
+            <svg class="btn-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="9" cy="21" r="1"></circle>
+              <circle cx="20" cy="21" r="1"></circle>
+              <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+            </svg>
+            <span>خرید و ثبت سفارش آنلاین</span>
+          </a>
+          <a href="https://t.me/yourid" target="_blank" rel="noopener" class="btn-secondary-telegram">
+            <svg class="btn-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21.5 2L2 9.5l7.5 3L17 6.5l-5.5 8L16 21.5 21.5 2z" />
+            </svg>
+            <span>سفارش سریع در تلگرام</span>
+          </a>
+        </div>
+      </aside>
+
+    </div>
+
+    <section class="details-tabs-container">
+      <h2 class="sr-only">امکانات و توضیحات قالب</h2>
+      <div class="tabs-header">
+        <button class="tab-btn active" data-tab="desc" onclick="switchDetailTab('desc', this)">توضیحات و امکانات
+          کامل</button>
+        <button class="tab-btn" data-tab="guide" onclick="switchDetailTab('guide', this)">راهنمای ویرایش در
+          پاورپوینت</button>
+      </div>
+
+      <div class="tab-content-panel" id="tab-panel-desc">
+        <h3>چرا این قالب برای ارائه شما مناسب است؟</h3>
+        <p>این قالب با رعایت اصول نوین طراحی گرافیک و ساختار استاندارد ارائه‌های بیزنس و علمی ساخته شده است. تمام متون،
+          رنگ‌ها، نمودارها و تصاویر به صورت کامل قابل تغییر و سفارشی‌سازی می‌باشند. همچنین ساختار Master Slide به شما
+          اجازه می‌دهد تنها در چند ثانیه تمام رنگ‌بندی‌های اسلاید را مطابق با برند خود تغییر دهید.</p>
+
+        <ul class="tab-features-list" id="detail-features-list">
+          <li>۱۰۰٪ قابل ویرایش در تمامی نسخه‌های Microsoft PowerPoint (از ۲۰۱۶ تا ۳۶۵).</li>
+          <li>شامل وکتورها و آیکون‌های گرافیکی اختصاصی بدون افت کیفیت هنگام زوم.</li>
+          <li>اسلایدهای استاندارد برای مقدمه، اهداف، نمودار داده‌ها، جدول قیمت‌گذاری و جمع‌بندی نهایی.</li>
+          <li>سازگاری کامل با سیستم‌عامل‌های Windows و macOS.</li>
+        </ul>
+      </div>
+
+      <div class="tab-content-panel" id="tab-panel-guide" style="display: none;">
+        <h3>دفترچه راهنما و نحوه سفارشی‌سازی قالب در پاورپوینت</h3>
+        <p>برای ویرایش و آماده‌سازی این قالب، داشتن اطلاعات پایه از نرم‌افزار پاورپوینت کافی است. روی هر گام کلیک کنید
+          تا توضیحات کامل را مشاهده نمایید:</p>
+
+        <div class="manual-steps-accordion" id="manual-steps-accordion">
+          
+          <div class="accordion-item open">
+            <button type="button" class="accordion-header" onclick="toggleAccordionStep(this)">
+              <span class="step-num-badge">گام ۱</span>
+              <h4>نحوه باز کردن فایل دارای رمز عبور (PowerPoint Password)</h4>
+              <span class="acc-icon">−</span>
+            </button>
+            <div class="accordion-body">
+              <p>هنگام باز کردن فایل پاورپوینت، در صورت داشتن رمز عبور، پنجره <strong>Enter Password</strong> باز
+                می‌شود. رمز دریافتی را وارد کرده و دکمه <strong>OK</strong> را بزنید.</p>
+              <div class="guide-tip-box">
+                💡 <strong>حذف یا تغییر رمز:</strong> از منوی
+                <code>File › Info › Protect Presentation › Encrypt with Password</code> می‌توانید رمز عبور فایل را
+                پاک یا تغییر دهید.
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button type="button" class="accordion-header" onclick="toggleAccordionStep(this)">
+              <span class="step-num-badge">گام ۲</span>
+              <h4>نحوه ورود به حالت ارائه و نمایش اسلایدها (Presentation / Slide Show)</h4>
+              <span class="acc-icon">+</span>
+            </button>
+            <div class="accordion-body">
+              <p>برای شروع ارائه تمام‌صفحه همراه با انیمیشن‌ها:</p>
+              <ul>
+                <li><strong>شروع از اسلاید اول:</strong> کلید <code>F5</code> را روی کیبورد فشار دهید.</li>
+                <li><strong>شروع از اسلاید جاری:</strong> کلیدهای <code>Shift + F5</code> را فشار دهید.</li>
+                <li><strong>از طریق منو:</strong> وارد سربرگ <code>Slide Show</code> شوید و روی
+                  <code>From Beginning</code> کلیک کنید.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button type="button" class="accordion-header" onclick="toggleAccordionStep(this)">
+              <span class="step-num-badge">گام ۳</span>
+              <h4>ویرایش متون و تعویض تصاویر اسلایدها</h4>
+              <span class="acc-icon">+</span>
+            </button>
+            <div class="accordion-body">
+              <p>• <strong>تغییر متن:</strong> کافی است روی هر کادر متنی کلیک کرده و متن خود را تایپ کنید.</p>
+              <p>• <strong>تعویض تصویر:</strong> روی عکس راست‌کلیک کنید و گزینه
+                <code>Change Picture › From This Device</code> را انتخاب نمایید.</p>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button type="button" class="accordion-header" onclick="toggleAccordionStep(this)">
+              <span class="step-num-badge">گام ۴</span>
+              <h4>ذخیره و خروجی گرفتن نهایی (PDF یا ویدیو)</h4>
+              <span class="acc-icon">+</span>
+            </button>
+            <div class="accordion-body">
+              <p>پس از اتمام ساخت اسلایدها، به منوی <code>File › Export</code> بروید:</p>
+              <p>• برای فایل <strong>PDF</strong> گزینه <code>Create PDF/XPS Document</code> را انتخاب کنید.</p>
+              <p>• برای فایل <strong>ویدیو</strong> گزینه <code>Create a Video</code> را انتخاب کنید.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="comments-section" dir="rtl">
+      <div class="comments-container">
+
+        <div class="comments-list">
+          <h3>نظرات و دیدگاه‌های خریداران</h3>
+          {% for comment in comments %}
+            <div class="comment-item" data-id="{{ comment.id }}">
+              <div class="comment-avatar">
+                <img src="https://ui-avatars.com/api/?name={{ comment.name|urlencode }}&background=1e293b&color=0ae0b5&bold=true" alt="{{ comment.name }}">
+              </div>
+              <div class="comment-content">
+                <div class="comment-header-meta">
+                  <h4 class="comment-author-title">
+                    {{ comment.name }}
+                    {% if comment.is_admin %}
+                      <span class="admin-badge"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg> مدیر سایت</span>
+                    {% endif %}
+                    {% if comment.rating %}
+                      <span class="comment-rating-stars" style="margin-right: 8px;" dir="rtl">
+                        {% for i in "12345" %}{% if forloop.counter <= comment.rating %}★{% else %}☆{% endif %}{% endfor %}
+                      </span>
+                    {% endif %}
+                  </h4>
+                  <span class="comment-date-badge">{{ comment.created_at|date:"Y/m/d" }}</span>
+                </div>
+                <p class="comment-text-body">{{ comment.body }}</p>
+                <div class="comment-actions">
+                  {% if request.user.is_authenticated %}
+                    <button type="button" class="reply-btn" data-comment-id="{{ comment.id }}">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+                      پاسخ
+                    </button>
+                  {% endif %}
+                  {% if comment.replies.all %}
+                    <button type="button" class="toggle-replies-btn" data-toggle-id="{{ comment.id }}">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                      مشاهده پاسخ‌ها ({{ comment.replies.count }})
+                    </button>
+                  {% endif %}
+                  {% if request.user.is_authenticated and request.user.is_staff %}
+                    <a href="{% url 'comments:remove' comment.id %}" class="reply-btn" style="color:#ef4444;">حذف</a>
+                  {% endif %}
+                </div>
+                {% if request.user.is_authenticated %}
+                  <form method="post" action="{% url 'comments:reply' comment.id %}" class="reply-form-container" id="reply-form-{{ comment.id }}">
+                    {% csrf_token %}
+                    <input type="hidden" name="next" value="{{ request.get_full_path }}">
+                    {{ reply_form.body }}
+                    <button type="submit" class="reply-submit-btn">ثبت پاسخ</button>
+                  </form>
+                {% endif %}
+                {% if comment.replies.all %}
+                  <div class="replies-wrapper" id="replies-wrapper-{{ comment.id }}">
+                    {% for reply in comment.replies.all %}
+                      <div class="comment-item comment-reply-item">
+                        <div class="comment-avatar">
+                          <img src="https://ui-avatars.com/api/?name={{ reply.name|urlencode }}&background=0ae0b5&color=0f172a&bold=true" alt="{{ reply.name }}">
+                        </div>
+                        <div class="comment-content">
+                          <div class="comment-header-meta">
+                            <h4 class="comment-author-title">
+                              {{ reply.name }}
+                              {% if reply.is_admin %}
+                                <span class="admin-badge"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg> مدیر سایت</span>
+                              {% endif %}
+                            </h4>
+                            <span class="comment-date-badge">{{ reply.created_at|date:"Y/m/d" }}</span>
+                          </div>
+                          <p class="comment-text-body">{{ reply.body }}</p>
+                          {% if request.user.is_authenticated and request.user.is_staff %}
+                            <div class="comment-actions">
+                              <a href="{% url 'comments:remove' reply.id %}" class="reply-btn" style="color:#ef4444;">حذف</a>
+                            </div>
+                          {% endif %}
+                        </div>
+                      </div>
+                    {% endfor %}
+                  </div>
+                {% endif %}
+              </div>
+            </div>
+          {% empty %}
+            <p style="color: #64748b; font-size: 0.95rem;">هنوز دیدگاهی ثبت نشده است. اولین نفری باشید که دیدگاه خود را می‌نویسد!</p>
+          {% endfor %}
+        </div>
+
+        <div class="comment-form-wrapper">
+          <h2>امتیاز و دیدگاه خود را ثبت کنید</h2>
+          {% if request.user.is_authenticated %}
+            <p style="font-size:0.9rem;color:#475569;margin-bottom:14px;">
+              ارسال دیدگاه با حساب کاربری: <strong style="color:#0F172A;">{{ request.user.username }}</strong>
+            </p>
+            <form method="post" action="{% url 'comments:add' 'template-detail' %}" class="comment-form" id="comment-form">
+              {% csrf_token %}
+              <input type="hidden" name="next" value="{{ request.get_full_path }}">
+              <input type="hidden" name="target_id" value="{{ target_id }}">
+              {{ form.website_hp }}
+
+              <div class="rating-picker-wrap">
+                <label class="rating-picker-label">امتیاز شما به این قالب:</label>
+                <div class="star-rating-input" id="star-rating-input">
+                  <span class="star-btn active" data-value="1">★</span>
+                  <span class="star-btn active" data-value="2">★</span>
+                  <span class="star-btn active" data-value="3">★</span>
+                  <span class="star-btn active" data-value="4">★</span>
+                  <span class="star-btn active" data-value="5">★</span>
+                </div>
+                {{ form.rating }}
+              </div>
+
+              {{ form.body }}
+              <div class="char-counter-row">
+                <span class="comment-char-counter" id="char-count-badge">۰ / ۵۰۰ کاراکتر</span>
+              </div>
+              <button type="submit" class="submit-btn primary-btn">ثبت امتیاز و دیدگاه</button>
+            </form>
+          {% else %}
+            <div style="padding:20px;border-radius:14px;background:#F8FAFC;border:1px solid #E2E8F0;text-align:center;">
+              <p style="margin:0 0 14px;color:#334155;font-weight:600;">برای ثبت امتیاز و دیدگاه وارد شوید یا اگر حساب کاربری ندارید ثبت‌نام کنید.</p>
+              <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;">
+                <a href="{% url 'accounts:user_login' %}?next={{ request.get_full_path }}" class="submit-btn primary-btn" style="width:auto;padding:10px 24px;text-decoration:none;display:inline-block;">ورود</a>
+                <a href="{% url 'accounts:user_register' %}" class="auth-nav-btn" style="padding:10px 22px;">ثبت‌نام</a>
+              </div>
+            </div>
+          {% endif %}
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+<div id="slide-lightbox" class="lightbox-modal" aria-hidden="true">
+    <div class="lightbox-backdrop" onclick="window.closeLightbox()"></div>
+
+    <button type="button" class="lightbox-close" aria-label="بستن" onclick="window.closeLightbox()">&times;</button>
+    <div class="lightbox-counter-badge" id="lightbox-counter-badge">۱ / ۴</div>
+
+    <div class="lightbox-viewport-wrapper">
+      <button type="button" class="lightbox-nav-btn prev-btn" id="lightbox-prev-btn"
+        onclick="window.navigateLightbox(-1)" aria-label="اسلاید قبلی">‹</button>
+
+      <div class="lightbox-img-container">
+        <img id="lightbox-img" class="lightbox-centered-img" src="" alt="پیش‌نمایش اسلاید پاورپوینت">
+      </div>
+
+      <button type="button" class="lightbox-nav-btn next-btn" id="lightbox-next-btn"
+        onclick="window.navigateLightbox(1)" aria-label="اسلاید بعدی">›</button>
+    </div>
+
+    <div class="lightbox-bottom-bar" dir="rtl">
+      
+      <button type="button" class="btn-all-images" id="btn-show-all-images" onclick="window.toggleLightboxGrid()" aria-label="مشاهده تمام اسلایدها">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="3" width="7" height="7"></rect>
+          <rect x="14" y="3" width="7" height="7"></rect>
+          <rect x="14" y="14" width="7" height="7"></rect>
+          <rect x="3" y="14" width="7" height="7"></rect>
+        </svg>
+        <span>همه تصاویر</span>
+      </button>
+
+      <button type="button" class="lb-strip-nav-btn lb-strip-prev" onclick="window.scrollLightboxThumbnails(160)" aria-label="ریزتصاویر قبل">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+      </button>
+
+      <div class="lightbox-strip-container" id="lightbox-thumbnails-container"></div>
+
+      <button type="button" class="lb-strip-nav-btn lb-strip-next" onclick="window.scrollLightboxThumbnails(-160)" aria-label="ریزتصاویر بعد">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+      </button>
+    </div>
+
+    <div class="lightbox-all-grid-overlay" id="lightbox-all-grid-overlay" style="display: none;">
+      <div class="all-grid-header">
+        <h3>تمامی اسلایدهای این قالب</h3>
+        <button type="button" class="close-grid-btn" onclick="window.toggleLightboxGrid()">&times;</button>
+      </div>
+      <div class="all-grid-items" id="lightbox-all-grid-items">
+        
+      </div>
+    </div>
+  </div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/template-detail.js' %}" defer></script>
+{% endblock %}
