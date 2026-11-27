@@ -1,3 +1,4 @@
+import os
 from django.core.management.base import BaseCommand
 from django.contrib.auth import get_user_model
 from home.models import Post, FAQ, PortfolioItem
@@ -5,11 +6,17 @@ from shop.models import Category, ShopTemplate
 
 
 class Command(BaseCommand):
-    help = 'Seed initial Categories, ShopTemplates, Posts, PortfolioItems, and FAQs.'
+    help = 'Seed initial superuser (if missing), Categories, ShopTemplates, Posts, PortfolioItems, and FAQs.'
 
     def handle(self, *args, **options):
         User = get_user_model()
-        author = User.objects.filter(is_superuser=True).first() or User.objects.first()
+        author = User.objects.filter(is_superuser=True).first()
+        if not author:
+            username = os.environ.get('DJANGO_SUPERUSER_USERNAME', 'author')
+            password = os.environ.get('DJANGO_SUPERUSER_PASSWORD', 'Amirali@2882@Slidcraft.com')
+            email = os.environ.get('DJANGO_SUPERUSER_EMAIL', 'info@slidecraft.ir')
+            author = User.objects.create_superuser(username=username, email=email, password=password)
+            self.stdout.write(f'Created superuser: {username}')
 
         # 1. Categories
         cats = [

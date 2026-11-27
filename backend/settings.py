@@ -28,7 +28,10 @@ SECRET_KEY = os.environ.get('SECRET_KEY', 'django-insecure-+j09)*8j-s7bs*mk+gby1
 DEBUG = os.environ.get('DEBUG', 'True').lower() in ('true', '1', 'yes')
 
 ALLOWED_HOSTS = [
-    h.strip() for h in os.environ.get('ALLOWED_HOSTS', '127.0.0.1,localhost').split(',') if h.strip()
+    h.strip() for h in os.environ.get(
+        'ALLOWED_HOSTS',
+        '127.0.0.1,localhost,slidecraft.ir,www.slidecraft.ir,.chabokan.net,.chabokan.ir'
+    ).split(',') if h.strip()
 ]
 
 CSRF_TRUSTED_ORIGINS = [
